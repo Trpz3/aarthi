@@ -1,0 +1,308 @@
+/* =========================================
+   LIPI-SRISHTI Heritage Typography Skins
+   ========================================= */
+
+/* Series 1: Traditional (Lipi-Srishti) */
+
+/* 1. MAYURA (Peacock Curve) */
+.lipi-mayura {
+  color: var(--color-peacock-teal);
+  font-style: italic;
+  position: relative;
+  text-shadow: 2px 2px 0px var(--color-sky-over-thar);
+}
+.lipi-mayura::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  width: 10px;
+  height: 10px;
+  background: var(--color-turmeric-yellow);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--color-peacock-teal);
+}
+
+/* 2. GOPURAM (Temple Silhouette) */
+.lipi-gopuram {
+  font-weight: 900;
+  color: var(--color-shila-charcoal);
+  text-transform: uppercase;
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  background: linear-gradient(to bottom, var(--color-ash-grey), var(--color-shila-charcoal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  padding: 0 10px;
+}
+
+/* 3. TALAPATRA (Palm Leaf Script) */
+.lipi-talapatra {
+  font-family: serif;
+  color: var(--color-shila-charcoal);
+  border-bottom: 2px solid var(--color-sandalwood);
+  letter-spacing: -1px;
+  transform: scaleY(1.1);
+  display: inline-block;
+}
+
+/* 4. ZARI (Golden Thread) */
+.lipi-zari {
+  font-weight: 300;
+  color: var(--color-pure-gold);
+  border: 1px dashed var(--color-pure-gold);
+  border-radius: 50%;
+  padding: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 0 5px rgba(255, 215, 0, 0.4);
+}
+
+/* 5. HENNA (Rang-Rekha) */
+.lipi-henna {
+  color: var(--color-harappan-brick);
+  text-decoration: underline wavy var(--color-sindoor-orange);
+  filter: blur(0.3px);
+  display: inline-block;
+}
+
+/* 6. SHILA (Stone Inscription) */
+.lipi-shila {
+  font-weight: 800;
+  color: var(--color-ash-grey);
+  text-shadow: -1.5px -1.5px 0 #fff, 1.5px 1.5px 0 #444;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  display: inline-block;
+}
+
+/* 7. CHAKRA (Dharma Wheel) */
+.lipi-chakra {
+  border: 4px double var(--color-dharma-navy);
+  border-radius: 50%;
+  width: 1.5em;
+  height: 1.5em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-dharma-navy);
+  font-weight: 900;
+}
+
+/* 8. KHADI (Woven Textile) */
+.lipi-khadi {
+  color: var(--color-shila-charcoal);
+  background: repeating-linear-gradient(45deg, rgba(200,200,200,0.1), rgba(200,200,200,0.1) 2px, transparent 2px, transparent 4px);
+  font-weight: bold;
+  padding: 0 5px;
+}
+
+/* 9. MEENAKARI (Enamel Inlay) */
+.lipi-meenakari {
+  font-weight: 900;
+  background: radial-gradient(circle, var(--color-rani-pink), var(--color-indigo-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(1.5px 1.5px 0px var(--color-pure-gold));
+  display: inline-block;
+}
+
+/* 10. JALI (Lattice) */
+.lipi-jali {
+  font-weight: 900;
+  -webkit-text-stroke: 1px var(--color-shila-charcoal);
+  color: transparent;
+  background: radial-gradient(circle, var(--color-shila-charcoal) 10%, transparent 10%);
+  background-size: 4px 4px;
+  -webkit-background-clip: text;
+  display: inline-block;
+}
+
+/* Series 2: Luxury (Rājas-Lipi) */
+
+/* 11. RAWSILK (Editorial Luxe) */
+.lipi-rawsilk {
+  font-weight: 300;
+  background: linear-gradient(135deg, var(--color-shila-charcoal) 0%, var(--color-sandalwood) 50%, var(--color-shila-charcoal) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.5));
+  letter-spacing: -2px;
+}
+
+/* 12. HAWA (Architectural Airy) */
+.lipi-hawa {
+  font-weight: 300;
+  color: var(--color-rani-pink);
+  -webkit-text-stroke: 0.5px var(--color-rani-pink);
+  letter-spacing: 12px;
+  text-transform: lowercase;
+  opacity: 0.8;
+}
+
+/* 13. DARBAR (Courtly Minimal) */
+.lipi-darbar {
+  font-weight: 700;
+  color: var(--color-shila-charcoal);
+  border-left: 2px solid var(--color-pure-gold);
+  padding-left: 15px;
+  text-transform: uppercase;
+  display: inline-block;
+  line-height: 1;
+}
+
+/* 14. NILGIRI (Misty Mountain) */
+.lipi-nilgiri {
+  font-weight: 300;
+  color: var(--color-shila-charcoal);
+  filter: blur(0.8px);
+  opacity: 0.7;
+  letter-spacing: 5px;
+}
+
+/* 15. IVORY (Polished Manuscript) */
+.lipi-ivory {
+  font-family: serif;
+  color: var(--color-shila-charcoal);
+  padding: 0 10px;
+  box-shadow: 4px 4px 0px var(--color-sandstone);
+  font-style: italic;
+  background: var(--color-chaitanya-white);
+  border: 1px solid var(--color-border);
+}
+
+/* 16. LOTUS (Vertical Slender) */
+.lipi-lotus {
+  font-weight: 300;
+  color: var(--color-bharat-green);
+  transform: scaleY(1.4);
+  display: inline-block;
+  letter-spacing: 1px;
+}
+
+/* 17. CHANDNI (Moonlight) */
+.lipi-chandni {
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.9), 1px 1px 3px rgba(0, 0, 0, 0.1);
+  letter-spacing: 3px;
+  background: rgba(0,0,0,0.05);
+  padding: 0 10px;
+}
+
+/* 18. MUGHLAI (Calligraphic Baseline) */
+.lipi-mughlai {
+  font-family: serif;
+  color: var(--color-shila-charcoal);
+  border-bottom: 0.5px solid var(--color-temple-gold);
+  padding-bottom: 3px;
+  margin: 0 4px;
+}
+
+/* 19. CASHMERE (Soft Lux) */
+.lipi-cashmere {
+  font-weight: 300;
+  color: var(--color-shila-charcoal);
+  border-top: 1px solid var(--color-ash-grey);
+  border-radius: 40% 40% 0 0;
+  padding-top: 5px;
+  display: inline-block;
+}
+
+/* 20. MARBLE (Pietra Dura Inlay) */
+.lipi-marble {
+  font-weight: 900;
+  color: var(--color-shila-charcoal);
+  position: relative;
+  display: inline-block;
+}
+.lipi-marble::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background: var(--color-kumkum-red);
+  border-radius: 50%;
+  box-shadow: 0 0 4px var(--color-pure-gold);
+}
+
+/* --- 21. LIKHITA SPECIALIZED (ENHANCED TEXT) --- */
+
+/* Drop Cap (Sanskrit-Inspired) */
+.drop-cap-sanskrit::first-letter {
+  float: left;
+  font-size: 4rem;
+  line-height: 1;
+  font-weight: 800;
+  color: var(--color-kumkum-red);
+  padding: 8px 12px;
+  margin-right: 12px;
+  background: var(--color-surface);
+  border: 4px solid var(--color-pure-gold);
+  border-radius: 4px;
+  box-shadow: 4px 4px 0px var(--color-shila-charcoal);
+  font-family: 'Palatino', serif;
+}
+
+/* Upasarga Divider (Ornamental) */
+.upasarga-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: var(--spacing-10) 0;
+  color: var(--color-pure-gold);
+  opacity: 0.8;
+}
+
+.upasarga-divider::before,
+.upasarga-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-pure-gold), transparent);
+}
+
+.upasarga-symbol {
+  margin: 0 20px;
+  font-size: 1.5rem;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+}
+
+/* Parchment Background for Text Blocks */
+.parchment-text-bg {
+  background-color: #fdf5e6;
+  background-image: 
+    radial-gradient(var(--color-sandstone) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 69, 19, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px, 100% 30px;
+  padding: var(--spacing-8);
+  border: 1px solid #d4c4a8;
+  border-radius: var(--border-radius-md);
+  box-shadow: inset 0 0 40px rgba(0,0,0,0.03);
+  color: #5d4037;
+}
+
+/* Lithic (Engraved) Type — Carved into stone aesthetics */
+.lipi-lithic {
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--color-shila-charcoal);
+  background-color: var(--color-shila-charcoal);
+  color: transparent;
+  text-shadow: 1px 1px 2px rgba(255,255,255,0.2), -1px -1px 2px rgba(0,0,0,0.5);
+  -webkit-background-clip: text;
+     -moz-background-clip: text;
+          background-clip: text;
+  opacity: 0.8;
+  letter-spacing: 0.1em;
+}
+
+.lipi-lithic-soft {
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-shadow: 1px 1px 0px rgba(255,255,255,1); /* Letterpress effect */
+}

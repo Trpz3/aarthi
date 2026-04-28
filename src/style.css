@@ -1,0 +1,393 @@
+/* Import Core Theme */
+@import './theme/index.css';
+
+/* Docs App Layout Styles */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+  background-color: var(--color-background);
+}
+
+/* Sidebar with Shila & Bone Texture */
+.sidebar {
+  width: 280px;
+  background-color: var(--color-sidebar-bg);
+  background-image: var(--texture-paper);
+  border-right: 2px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 0 15px rgba(0,0,0,0.02);
+  z-index: 10;
+}
+
+.sidebar-header {
+  padding: var(--spacing-8) var(--spacing-6);
+  border-bottom: 3px double var(--color-border);
+  text-align: center;
+}
+
+.sidebar-header h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--color-primary);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: linear-gradient(to right, var(--color-primary), var(--color-kumkum-red));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-6) 0;
+}
+
+.nav-section {
+  padding: var(--spacing-4) var(--spacing-6) var(--spacing-2);
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--color-secondary);
+  border-bottom: 1px dashed var(--color-border-muted);
+  margin-bottom: var(--spacing-2);
+  margin-top: var(--spacing-6);
+  opacity: 0.9;
+}
+
+.nav-link {
+  padding: var(--spacing-3) var(--spacing-8);
+  color: var(--color-text-muted);
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all var(--transition-normal);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-icon {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  flex-shrink: 0;
+  opacity: 0.7;
+  transition: transform 0.3s;
+}
+
+.nav-link:hover .nav-icon,
+.nav-link.active .nav-icon {
+  opacity: 1;
+  transform: scale(1.1);
+  fill: var(--color-primary);
+}
+
+.nav-link:hover {
+  background-color: rgba(212, 175, 55, 0.05); /* Subtle gold tint */
+  color: var(--color-primary);
+  padding-left: var(--spacing-10);
+  text-decoration: none;
+}
+
+.nav-link.active {
+  color: var(--color-primary);
+  background-color: var(--color-surface);
+  font-weight: 700;
+  border-right: 4px solid var(--color-highlight);
+  box-shadow: inset -5px 0 10px rgba(212, 175, 55, 0.1);
+}
+
+.nav-link::before {
+  content: '✦';
+  font-size: 0.6rem;
+  opacity: 0;
+  transition: opacity 0.3s;
+  color: var(--color-temple-gold);
+}
+
+.nav-link.active::before, .nav-link:hover::before {
+  opacity: 1;
+}
+
+/* Main Wrapper with Scrollable Content */
+.main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background-color: var(--color-background);
+  background-image: var(--texture-paper);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: var(--spacing-4) var(--spacing-8);
+  background-color: var(--color-topbar-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.content-area {
+  padding: var(--spacing-12);
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Page Divider Accent */
+.divider-heritage {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+  margin: var(--spacing-8) 0;
+}
+
+/* Helper for animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+/* --- Showcase Card Styles --- */
+.aarthi-showcase-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-xl);
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+}
+
+.aarthi-showcase-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+  border-color: var(--color-primary);
+}
+
+.showcase-header {
+  padding: var(--spacing-4) var(--spacing-6);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(212, 175, 55, 0.02);
+}
+
+.showcase-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.showcase-usage {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-danger);
+  font-weight: 800;
+  display: block;
+  margin-top: 2px;
+}
+
+.showcase-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.showcase-btn {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  transition: all 0.2s;
+  fill: currentColor;
+}
+
+.showcase-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.showcase-btn:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.showcase-btn.active {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.showcase-preview {
+  padding: var(--spacing-8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: radial-gradient(var(--color-border) 1px, transparent 1px);
+  background-size: 20px 20px;
+  min-height: 150px;
+}
+
+.showcase-details {
+  padding: var(--spacing-4) var(--spacing-6);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-textured);
+}
+
+.showcase-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* Code Panel */
+.showcase-code-panel {
+  border-top: 1px solid var(--color-border);
+  background: #1a1a1a;
+  color: #e0e0e0;
+}
+
+.code-tabs {
+  display: flex;
+  background: #111;
+  padding: 0 16px;
+}
+
+.code-tab {
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #888;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.code-tab.active {
+  color: var(--color-temple-gold);
+  border-bottom-color: var(--color-temple-gold);
+}
+
+.code-content {
+  position: relative;
+}
+
+.code-block {
+  margin: 0;
+  padding: 20px;
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-size: 0.8rem;
+  overflow-x: auto;
+  display: none;
+  max-height: 300px;
+}
+
+.code-block.active {
+  display: block;
+}
+
+/* Toast Notifications */
+.aarthi-toast-container {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.aarthi-toast {
+  background: var(--color-surface);
+  border-left: 4px solid var(--color-primary);
+  padding: 16px 24px;
+  border-radius: 4px;
+  box-shadow: var(--shadow-xl);
+  min-width: 250px;
+  pointer-events: auto;
+}
+
+.aarthi-toast-success { border-left-color: var(--color-western-ghats); }
+.aarthi-toast-error { border-left-color: var(--color-kumkum-red); }
+
+.toast-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toast-icon {
+  font-size: 1.2rem;
+  color: var(--color-primary);
+}
+
+.toast-message {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.fade-out {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease-in;
+}
+
+/* --- THEME VISIBILITY FIXES --- */
+[data-theme="tamas"] .topbar-title {
+  color: var(--color-primary) !important;
+  opacity: 0.8 !important;
+}
+
+[data-theme="tamas"] .sidebar-header h2 {
+    background: linear-gradient(to right, var(--color-primary), var(--color-secondary)) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+[data-theme="tamas"] .nav-section {
+    color: var(--color-secondary) !important;
+    border-bottom-color: var(--color-border) !important;
+}
+
+[data-theme="tamas"] .nav-link:hover {
+    background-color: rgba(255, 215, 0, 0.05) !important;
+}

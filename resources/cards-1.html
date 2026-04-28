@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architectural & Lithic UI Cards</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f2ede4;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            padding: 80px 0;
+            color: #3e2723;
+        }
+
+        .section-title {
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #5d4037;
+        }
+
+        /* --- 1. VEERAGALLU CARD (Hero Stone Hierarchy) --- */
+        /* Hierarchy: Bottom (Status), Middle (Action), Top (Legacy/Icon) */
+        .card-veeragallu {
+            background: #d7ccc8;
+            border: none;
+            border-radius: 4px 4px 40px 40px;
+            /* Rounded top like a slab */
+            box-shadow: 10px 10px 0px #8d6e63;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            border: 1px solid #a1887f;
+            min-height: 450px;
+        }
+
+        .veer-top {
+            /* Kailaasa - The Goal/Icon */
+            padding: 30px;
+            background: #5d4037;
+            color: #d4af37;
+            clip-path: polygon(50% 0%, 100% 40%, 100% 100%, 0% 100%, 0% 40%);
+        }
+
+        .veer-mid {
+            /* Antariksha - The Narrative/Data */
+            flex-grow: 1;
+            padding: 25px;
+            background-image: repeating-linear-gradient(0deg, transparent, transparent 39px, #bcaaa4 40px);
+            line-height: 40px;
+            /* Aligned to stone-etched lines */
+            font-weight: 600;
+        }
+
+        .veer-bottom {
+            /* Bhuloka - The Foundation/Action */
+            padding: 20px;
+            background: #a1887f;
+            color: white;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- 2. VASTU MANDALA CARD (Grid-Based Placement) --- */
+        /* Logic: Core info in Brahmasthana (Center), Peripheral info in Corners */
+        .card-vastu {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            grid-template-rows: auto 1fr auto;
+            background: #ffffff;
+            border: 2px solid #3e2723;
+            padding: 10px;
+            aspect-ratio: 1 / 1;
+            position: relative;
+        }
+
+        .vastu-corner {
+            font-size: 0.65rem;
+            color: #8d6e63;
+            text-transform: uppercase;
+            padding: 5px;
+        }
+
+        .vastu-center {
+            /* Brahmasthana - Spiritual Core */
+            grid-column: 2 / 3;
+            grid-row: 2 / 3;
+            border: 1px double #d4af37;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            background: #fffdf0;
+        }
+
+        .vastu-side {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            writing-mode: vertical-rl;
+            color: #bcaaa4;
+        }
+
+        /* --- 3. ADHISTHANA CARD (Temple Plinth / Step Design) --- */
+        /* Logic: Content is layered in "Talars" or steps of increasing depth */
+        .card-stone {
+            background: #eceff1;
+            border: none;
+            position: relative;
+            padding: 0;
+            box-shadow:
+                5px 5px 0 #cfd8dc,
+                10px 10px 0 #b0bec5,
+                15px 15px 0 #90a4ae;
+            margin-bottom: 20px;
+            transition: transform 0.2s;
+        }
+
+        .card-stone:hover {
+            transform: translate(-5px, -5px);
+        }
+
+        .stone-cap {
+            background: #455a64;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .stone-body {
+            padding: 30px;
+            border-left: 10px solid #78909c;
+            background: white;
+        }
+
+        /* Decorative Elements */
+        .mandala-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.05;
+            width: 80%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1 class="section-title">Structural UI Archetypes</h1>
+
+        <div class="row g-5">
+
+            <!-- Veeragallu Hierarchy -->
+            <div class="col-lg-4 col-md-6">
+                <h5 class="text-center mb-4 small text-muted">Veeragallu (Narrative Hierarchy)</h5>
+                <div class="card-veeragallu">
+                    <div class="veer-top">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L4.5 20.29L5.21 21L12 18L18.79 21L19.5 20.29L12 2Z" />
+                        </svg>
+                        <div class="mt-2 fw-bold">ASHOKA PILLAR</div>
+                    </div>
+                    <div class="veer-mid">
+                        <p>Inscription ID: 4029<br>
+                            Era: Maurya Empire<br>
+                            Status: Verified<br>
+                            Region: Magadha</p>
+                    </div>
+                    <div class="veer-bottom">
+                        Established 250 BCE
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vastu Mandala Logic -->
+            <div class="col-lg-4 col-md-6">
+                <h5 class="text-center mb-4 small text-muted">Vastu Padavinyasa (Grid Logic)</h5>
+                <div class="card-vastu">
+                    <div class="vastu-corner" style="grid-column: 1; grid-row: 1;">Ishanya (NE)</div>
+                    <div class="vastu-corner" style="grid-column: 3; grid-row: 1; text-align: right;">Agneya (SE)</div>
+
+                    <div class="vastu-side" style="grid-column: 1; grid-row: 2;">UTTARA (NORTH)</div>
+
+                    <div class="vastu-center">
+                        <span class="small fw-bold text-uppercase" style="color: #b71c1c;">Brahmasthana</span>
+                        <h3 class="my-2 fw-black">PRANA</h3>
+                        <p class="small mb-0">The vital life force of the interface resides here.</p>
+                    </div>
+
+                    <div class="vastu-side" style="grid-column: 3; grid-row: 2;">DAKSHINA (SOUTH)</div>
+
+                    <div class="vastu-corner" style="grid-column: 1; grid-row: 3;">Vayavya (NW)</div>
+                    <div class="vastu-corner" style="grid-column: 3; grid-row: 3; text-align: right;">Nairutya (SW)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Adhisthana Stone Layers -->
+            <div class="col-lg-4 col-md-6">
+                <h5 class="text-center mb-4 small text-muted">Adhisthana (Layered Plinth)</h5>
+                <div class="card card-stone">
+                    <div class="stone-cap">
+                        Stambha Report
+                    </div>
+                    <div class="stone-body">
+                        <h4 class="fw-bold mb-3">Structural Integrity</h4>
+                        <p class="text-muted mb-4">This module utilizes the layered offset of temple bases to create
+                            visual depth without gradients.</p>
+                        <button class="btn btn-sm btn-dark px-4 rounded-0">ANALYZE</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Hierarchy Breakdown -->
+        <div class="mt-5 pt-5 border-top text-center">
+            <div class="row">
+                <div class="col-md-4">
+                    <h6 class="fw-bold">Veeragallu Hierarchy</h6>
+                    <p class="small">Information flows from the **Foundation** (Metadata), through the **Slab**
+                        (Details), to the **Finial** (Primary Identity).</p>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="fw-bold">Vastu Hierarchy</h6>
+                    <p class="small">The **Brahmasthana** (Center) must never be cluttered. Secondary functions are
+                        relegated to the directional corners.</p>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="fw-bold">Adhisthana Depth</h6>
+                    <p class="small">Physical "Stone" steps provide a psychological sense of stability and permanence to
+                        the user interface.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

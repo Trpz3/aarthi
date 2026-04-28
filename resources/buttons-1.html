@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Heritage Button Suite</title>
+    <!-- Bootstrap CSS for layout and basic button properties -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #fdfaf5;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            padding: 40px 0;
+            color: #2d3436;
+        }
+
+        .container {
+            max-width: 1100px;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.07);
+        }
+
+        .section-title {
+            border-bottom: 3px solid #f1f2f6;
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+            font-weight: 800;
+            color: #2d3436;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Custom Indian Color Button Classes --- */
+
+        /* 1. Kumkum (Vermilion) */
+        .btn-kumkum {
+            background-color: #b71c1c;
+            color: #ffffff;
+            border: 1px solid #801313;
+            transition: all 0.3s ease;
+        }
+
+        .btn-kumkum:hover {
+            background-color: #d32f2f;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(183, 28, 28, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* 2. Turmeric (Haldi) */
+        .btn-turmeric {
+            background-color: #ffb300;
+            color: #3e2723;
+            border: 1px solid #f57f17;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-turmeric:hover {
+            background-color: #ffc107;
+            color: #3e2723;
+            box-shadow: 0 4px 12px rgba(255, 179, 0, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* 3. Indica (Indigo) */
+        .btn-indica {
+            background-color: #1a237e;
+            color: #ffffff;
+            border: 1px solid #0d47a1;
+            transition: all 0.3s ease;
+        }
+
+        .btn-indica:hover {
+            background-color: #283593;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(26, 35, 126, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* 4. Sahara (Thar Desert) */
+        .btn-sahara {
+            background-color: #e67e22;
+            color: #ffffff;
+            border: 1px solid #d35400;
+            transition: all 0.3s ease;
+        }
+
+        .btn-sahara:hover {
+            background-color: #f39c12;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(230, 126, 34, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* 5. Western Ghats */
+        .btn-western-ghats {
+            background-color: #1b5e20;
+            color: #ffffff;
+            border: 1px solid #003300;
+            transition: all 0.3s ease;
+        }
+
+        .btn-western-ghats:hover {
+            background-color: #2e7d32;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(27, 94, 32, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* 6. Toys of Mysore (Channapatna) */
+        .btn-mysore-toy {
+            background-color: #c2185b;
+            color: #ffffff;
+            border-radius: 50px;
+            border: 2px solid #880e4f;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-mysore-toy:hover {
+            background-color: #e91e63;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(194, 24, 91, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* NEW ADDITIONS */
+
+        /* 7. Pink City (Jaipur) - Terracotta/Dusty Pink */
+        .btn-jaipur-pink {
+            background-color: #ef817d;
+            color: #ffffff;
+            border: 1px solid #d35d5d;
+            transition: all 0.3s ease;
+        }
+
+        .btn-jaipur-pink:hover {
+            background-color: #f29693;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(239, 129, 125, 0.4);
+        }
+
+        /* 8. Banarasi Silk - Royal Purple and Gold border */
+        .btn-banarasi {
+            background-color: #4a148c;
+            color: #ffd700;
+            border: 2px solid #ffd700;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .btn-banarasi:hover {
+            background-color: #6a1b9a;
+            color: #ffffff;
+            border-color: #ffffff;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        /* 9. Backwaters (Kerala) - Teal/Calm Water */
+        .btn-backwaters {
+            background-color: #008080;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            transition: all 0.4s ease;
+        }
+
+        .btn-backwaters:hover {
+            background-color: #006666;
+            box-shadow: 0 8px 15px rgba(0, 128, 128, 0.2);
+            letter-spacing: 1px;
+        }
+
+        /* 10. Taj Marble - Pearl White and Grey */
+        .btn-taj-marble {
+            background-color: #ffffff;
+            color: #555555;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+
+        .btn-taj-marble:hover {
+            background-color: #fcfcfc;
+            border-color: #bdbdbd;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 11. Marigold (Genda Phool) - Bright Orange */
+        .btn-marigold {
+            background-color: #ff6f00;
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 4px 0 #e65100;
+            transition: all 0.1s;
+        }
+
+        .btn-marigold:active {
+            box-shadow: 0 0 0 #e65100;
+            transform: translateY(4px);
+        }
+
+        /* 12. Monsoon Sky - Dark Stormy Blue */
+        .btn-monsoon {
+            background-color: #37474f;
+            color: #eceff1;
+            border-bottom: 3px solid #263238;
+            transition: all 0.3s ease;
+        }
+
+        .btn-monsoon:hover {
+            background-color: #455a64;
+            color: #ffffff;
+        }
+
+        /* Showcase Grid Styles */
+        .button-card {
+            padding: 25px;
+            border: 1px solid #f1f2f6;
+            border-radius: 15px;
+            text-align: center;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+
+        .button-card:hover {
+            background-color: #fafafa;
+        }
+
+        .color-label {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #95a5a6;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold" style="color: #b71c1c;">Indian Heritage UI</h1>
+            <p class="lead text-muted">A comprehensive collection of button styles inspired by Indian culture, textiles,
+                and landscape.</p>
+        </div>
+
+        <h3 class="section-title">The Cultural Palette</h3>
+
+        <div class="row g-4">
+            <!-- Row 1 -->
+            <div class="col-md-4 col-sm-6">
+                <div class="button-card">
+                    <button class="btn btn-kumkum px-4 py-2 w-100">Kumkum Red</button>
+                    <div class="color-label">Sacred Vermilion</div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="button-card">
+                    <button class="btn btn-turmeric px-4 py-2 w-100">Turmeric Glow</button>
+                    <div class="color-label">Auspicious Haldi</div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="button-card">
+                    <button class="btn btn-indica px-4 py-2 w-100">Indica Blue</button>
+                    <div class="color-label">Ancient Indigo Dye</div>
+                </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="col-md-4 col-sm-6">
+                <div class="button-card">
+                    <button class="btn btn-jaipur-pink px-4 py-2 w-100">Jaipur Pink</button>
+                    <div class="color-label">Terracotta City</div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="button-card">
+                    <button class="btn btn-banarasi px-4 py-2 w-100">Banarasi Silk</button>
+                    <div class="color-label">Royal Purple & Gold</div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="button-card">
+                    <button class="btn btn-marigold px-4 py-2 w-100">Marigold</button>
+                    <div class="color-label">Genda Phool Orange</div>
+                </div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="col-md-4 col-sm-6">
+                <div class="button-card">
+                    <button class="btn btn-western-ghats px-4 py-2 w-100">Western Ghats</button>
+                    <div class="color-label">Evergreen Rainforest</div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="button-card">
+                    <button class="btn btn-backwaters px-4 py-2 w-100">Kerala Waters</button>
+                    <div class="color-label">Calm Backwaters Teal</div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="button-card">
+                    <button class="btn btn-sahara px-4 py-2 w-100">Thar Desert</button>
+                    <div class="color-label">Golden Sand Dunes</div>
+                </div>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="col-md-4 col-sm-6">
+                <div class="button-card">
+                    <button class="btn btn-mysore-toy px-4 py-2 w-100">Mysore Toy</button>
+                    <div class="color-label">Channapatna Lacquer</div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="button-card">
+                    <button class="btn btn-taj-marble px-4 py-2 w-100">Taj Marble</button>
+                    <div class="color-label">Pristine Ivory White</div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="button-card">
+                    <button class="btn btn-monsoon px-4 py-2 w-100">Monsoon Sky</button>
+                    <div class="color-label">Dark Nimbus Clouds</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5 p-4 bg-light rounded-4 border-0">
+            <h5 class="fw-bold">Implementation Note</h5>
+            <p class="text-muted">These classes are designed to be self-contained. Simply apply the
+                <code>.btn-[name]</code> class to any standard HTML element. All colors are hardcoded as per your
+                preference for complete CSS values.</p>
+        </div>
+    </div>
+
+</body>
+
+</html>

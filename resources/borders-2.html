@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extended Indian Heritage Borders</title>
+    <!-- Bootstrap CSS for layout -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #fdf5e6;
+            font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+            padding: 50px 0;
+            color: #2c3e50;
+        }
+
+        .container {
+            max-width: 1100px;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 60px;
+            border-bottom: 2px solid #d4af37;
+            display: inline-block;
+            width: 100%;
+            padding-bottom: 20px;
+        }
+
+        .showcase-card {
+            background: white;
+            padding: 45px;
+            margin-bottom: 50px;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .showcase-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .border-title {
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #8b4513;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 1.1rem;
+        }
+
+        .content-inner {
+            padding: 30px;
+            text-align: center;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            color: #555;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        /* --- 1. Kanjeevaram Temple Border (Temple Sari) --- */
+        .border-kanjeevaram {
+            border: 20px solid #800000;
+            border-image: repeating-linear-gradient(45deg,
+                    #ffd700,
+                    #ffd700 10px,
+                    #b8860b 10px,
+                    #b8860b 20px) 30;
+            outline: 5px solid #800000;
+        }
+
+        /* --- 2. Pattachitra Scroll (Odisha Art) --- */
+        .border-pattachitra {
+            border: 15px solid #000;
+            padding: 10px;
+            background-color: #fff;
+            position: relative;
+            box-shadow: inset 0 0 0 8px #ffeb3b;
+        }
+
+        .border-pattachitra::before {
+            content: '✿ ✿ ✿ ✿ ✿ ✿ ✿ ✿ ✿ ✿ ✿ ✿';
+            position: absolute;
+            top: -15px;
+            width: 100%;
+            text-align: center;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        /* --- 3. Bandhani Tie-Dye (Dotted) --- */
+        .border-bandhani {
+            border: 15px solid #e91e63;
+            background-image: radial-gradient(#ffffff 20%, transparent 20%);
+            background-size: 15px 15px;
+            background-position: 0 0, 7.5px 7.5px;
+            border-style: solid;
+        }
+
+        /* --- 4. Hampi Stone Carving --- */
+        .border-hampi {
+            border: 25px solid #a1887f;
+            border-style: outset;
+            background: #d7ccc8;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- 5. Kolam / Rangoli (White Chalk) --- */
+        .border-kolam {
+            border: 2px solid #3f51b5;
+            padding: 20px;
+            background-image:
+                radial-gradient(circle at 100% 100%, transparent 15%, #3f51b5 16%, #3f51b5 20%, transparent 21%),
+                radial-gradient(circle at 0% 0%, transparent 15%, #3f51b5 16%, #3f51b5 20%, transparent 21%);
+            background-size: 40px 40px;
+            background-color: #fff;
+        }
+
+        /* --- 6. Lucknowi Chikan (Shadow Work) --- */
+        .border-chikan {
+            border: 2px solid #e0f2f1;
+            box-shadow: 0 0 0 15px #ffffff, 0 0 0 17px #e0f2f1;
+            border-radius: 15px;
+            background-color: #f5fdfd;
+        }
+
+        /* --- 7. Shekhawati Fresco (Rajasthani Wall Art) --- */
+        .border-shekhawati {
+            border: 12px solid #5d4037;
+            padding: 10px;
+            background: linear-gradient(to right, #f44336, #ffeb3b, #4caf50);
+            background-size: 100% 5px;
+            background-repeat: no-repeat;
+            background-position: bottom;
+            border-bottom: 20px solid #5d4037;
+        }
+
+        /* --- 8. Kalamkari Floral (Hand-painted) --- */
+        .border-kalamkari {
+            border: 18px solid #4a148c;
+            border-image: radial-gradient(circle, #ffcc80 10%, #4a148c 80%) 20;
+            background-color: #fff8e1;
+        }
+
+        /* --- 9. Taj Pietra Dura (Inlay Work) --- */
+        .border-pietra-dura {
+            border: 10px solid #ffffff;
+            outline: 2px solid #eeeeee;
+            background-image:
+                linear-gradient(45deg, #43a047 12%, transparent 12.5%, transparent 87%, #43a047 87.5%, #43a047),
+                linear-gradient(-45deg, #e53935 12%, transparent 12.5%, transparent 87%, #e53935 87.5%, #e53935);
+            background-size: 50px 50px;
+            background-position: 0 0, 25px 25px;
+        }
+
+        /* --- 10. Golden Temple Sunehri Seva --- */
+        .border-golden-temple {
+            border: 15px solid #ffd700;
+            background: #fff;
+            box-shadow: 0 0 20px rgba(184, 134, 11, 0.5), inset 0 0 15px rgba(184, 134, 11, 0.3);
+            border-style: double;
+        }
+
+        /* --- 11. Kathakali Mask Colors --- */
+        .border-kathakali {
+            border-left: 15px solid #2e7d32;
+            /* Pacha - Green */
+            border-right: 15px solid #2e7d32;
+            border-top: 15px solid #c62828;
+            /* Kathi - Red */
+            border-bottom: 15px solid #f9a825;
+            /* Yellow/Orange */
+            outline: 5px solid #000;
+        }
+
+        /* --- 12. Phulkari Embroidery (Punjab) --- */
+        .border-phulkari {
+            border: 10px solid #ffeb3b;
+            background: repeating-conic-gradient(#ff5722 0% 25%, #4caf50 0% 50%) 50% / 20px 20px;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header-section">
+            <h1 class="display-5 fw-bold">Advanced Heritage Borders</h1>
+            <p class="lead">Exploring the geometry of Indian textiles, stones, and folk art.</p>
+        </div>
+
+        <div class="row g-5">
+            <!-- 1. Kanjeevaram -->
+            <div class="col-md-6">
+                <h5 class="border-title">1. Kanjeevaram Silk</h5>
+                <div class="showcase-card border-kanjeevaram">
+                    <div class="content-inner">Inspired by the "Temple Border" (Gopuram) of Tamil Nadu Saris.</div>
+                </div>
+            </div>
+
+            <!-- 2. Pattachitra -->
+            <div class="col-md-6">
+                <h5 class="border-title">2. Odisha Pattachitra</h5>
+                <div class="showcase-card border-pattachitra">
+                    <div class="content-inner">Ancient scroll painting style with bold black outlines and floral motifs.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Bandhani -->
+            <div class="col-md-6">
+                <h5 class="border-title">3. Bandhani Tie-Dye</h5>
+                <div class="showcase-card border-bandhani">
+                    <div class="content-inner">The "Dot" pattern characteristic of Gujarati and Rajasthani textiles.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Hampi Stone -->
+            <div class="col-md-6">
+                <h5 class="border-title">4. Hampi Stone Carving</h5>
+                <div class="showcase-card border-hampi">
+                    <div class="content-inner">Rugged, monolithic stone aesthetic of the Vijayanagara Empire.</div>
+                </div>
+            </div>
+
+            <!-- 5. Kolam -->
+            <div class="col-md-6">
+                <h5 class="border-title">5. Sacred Kolam</h5>
+                <div class="showcase-card border-kolam">
+                    <div class="content-inner">Geometrical line drawings made with rice flour at doorsteps.</div>
+                </div>
+            </div>
+
+            <!-- 6. Lucknowi Chikan -->
+            <div class="col-md-6">
+                <h5 class="border-title">6. Lucknowi Chikan</h5>
+                <div class="showcase-card border-chikan">
+                    <div class="content-inner">Shadow work embroidery — delicate, white, and airy.</div>
+                </div>
+            </div>
+
+            <!-- 7. Shekhawati -->
+            <div class="col-md-6">
+                <h5 class="border-title">7. Shekhawati Fresco</h5>
+                <div class="showcase-card border-shekhawati">
+                    <div class="content-inner">Mural art styles from the painted Havelis of Rajasthan.</div>
+                </div>
+            </div>
+
+            <!-- 8. Kalamkari -->
+            <div class="col-md-6">
+                <h5 class="border-title">8. Srikalahasti Kalamkari</h5>
+                <div class="showcase-card border-kalamkari">
+                    <div class="content-inner">Hand-painted organic dyes with earth-toned palettes.</div>
+                </div>
+            </div>
+
+            <!-- 9. Pietra Dura -->
+            <div class="col-md-6">
+                <h5 class="border-title">9. Mysore Palace Inlay</h5>
+                <div class="showcase-card border-pietra-dura">
+                    <div class="content-inner">Marble inlay work with semi-precious stones found in the Taj Mahal.</div>
+                </div>
+            </div>
+
+            <!-- 10. Golden Temple -->
+            <div class="col-md-6">
+                <h5 class="border-title">10. Sunehri Seva</h5>
+                <div class="showcase-card border-golden-temple">
+                    <div class="content-inner">Gilded brilliance inspired by the Darbar Sahib.</div>
+                </div>
+            </div>
+
+            <!-- 11. Kathakali -->
+            <div class="col-md-6">
+                <h5 class="border-title">11. Kathakali Mask</h5>
+                <div class="showcase-card border-kathakali">
+                    <div class="content-inner">Bold ritualistic colors: Pacha (Green), Kathi (Red), and Minukku.</div>
+                </div>
+            </div>
+
+            <!-- 12. Phulkari -->
+            <div class="col-md-6">
+                <h5 class="border-title">12. Punjabi Phulkari</h5>
+                <div class="showcase-card border-phulkari">
+                    <div class="content-inner">"Flower work" embroidery using geometric floral stitches.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

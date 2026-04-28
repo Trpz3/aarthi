@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varna-Kosh | The Indian Color Index</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* --- GLOBAL THEME: THE INDIC ARCHIVE --- */
+        body {
+            background-color: #fdfaf5;
+            color: #2d2d2d;
+            font-family: 'Georgia', serif;
+            padding-bottom: 100px;
+        }
+
+        .main-frame {
+            border: 20px solid #ffffff;
+            border-image: repeating-linear-gradient(45deg, #d4af37, #d4af37 10px, #b8860b 10px, #b8860b 20px) 30;
+            background: #ffffff;
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 1200px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .index-header {
+            text-align: center;
+            border-bottom: 2px solid #3e2723;
+            padding-bottom: 30px;
+            margin-bottom: 50px;
+        }
+
+        .index-header h1 {
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: #3e2723;
+        }
+
+        /* --- CATEGORY SECTION --- */
+        .color-group-title {
+            background: #3e2723;
+            color: #d4af37;
+            padding: 10px 25px;
+            display: inline-block;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            margin-top: 50px;
+        }
+
+        /* --- COLOR GRID --- */
+        .color-card {
+            background: #fff;
+            border: 1px solid #eee;
+            margin-bottom: 25px;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .color-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .color-swatch {
+            height: 120px;
+            width: 100%;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .color-info {
+            padding: 15px;
+        }
+
+        .color-name-hindi {
+            font-weight: bold;
+            display: block;
+            font-size: 1.1rem;
+            color: #1a1a1a;
+        }
+
+        .color-name-en {
+            font-size: 0.75rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .color-hex {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #b71c1c;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .use-case-tag {
+            font-size: 0.65rem;
+            background: #f0f0f0;
+            padding: 2px 8px;
+            border-radius: 3px;
+            margin-top: 8px;
+            display: inline-block;
+        }
+
+        /* --- JALI DIVIDER --- */
+        .jali-divider {
+            height: 20px;
+            background-image: radial-gradient(#d7ccc8 2px, transparent 2px);
+            background-size: 10px 10px;
+            margin: 40px 0;
+            opacity: 0.4;
+        }
+
+        /* --- TOOLTIP STYLE --- */
+        .source-desc {
+            font-size: 0.7rem;
+            font-style: italic;
+            color: #888;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="main-frame">
+            <header class="index-header">
+                <p class="mb-1" style="letter-spacing: 5px; color: #888;">वर्ण-कोष</p>
+                <h1>THE INDIAN COLOR INDEX</h1>
+                <p class="text-muted">A curated repository of 50+ shades for the Indic Design System</p>
+            </header>
+
+            <!-- GROUP 1: THE TIRANGA & STATE SUITE -->
+            <div class="color-group-title">State & Identity</div>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <script>
+                    const stateSuite = [
+                        { h: "केसरी", e: "Kesari Saffron", c: "#FF9933", s: "National identity, primary action buttons", u: "Primary CTA" },
+                        { h: "श्वेत", e: "Chaitanya White", c: "#FFFFFF", s: "Purity, clean backgrounds", u: "Background" },
+                        { h: "हरा", e: "Bharat Green", c: "#138808", s: "Growth, success states, agriculture", u: "Success UI" },
+                        { h: "नील", e: "Dharma Navy", c: "#000080", s: "Ashoka Chakra, formal headers", u: "Navbars" },
+                        { h: "स्वर्ण", e: "Temple Gold", c: "#D4AF37", s: "Prosperity, premium borders", u: "Accents/Borders" },
+                        { h: "लाल", e: "Kumkum Red", c: "#B71C1C", s: "Vitality, critical alerts", u: "Error/Warning" }
+                    ];
+                </script>
+                <div id="state-suite-container" class="contents-placeholder d-contents"></div>
+            </div>
+
+            <!-- GROUP 2: EARTH & ARCHITECTURE -->
+            <div class="color-group-title">Earth & Architecture</div>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <script>
+                    const earthSuite = [
+                        { h: "बलुआ", e: "Sandstone", c: "#E0D5C1", s: "Delhi/Agra monuments, subtle cards", u: "Surface UI" },
+                        { h: "मिट्टी", e: "Terracotta", c: "#E2725B", s: "Village crafts, folk elements", u: "Illustrations" },
+                        { h: "गेरुआ", e: "Ochre Earth", c: "#CC7722", s: "Asceticism, traditional murals", u: "Decorative" },
+                        { h: "कोयला", e: "Shila Charcoal", c: "#2C2C2C", s: "Stone inscriptions, heavy footers", u: "Footer" },
+                        { h: "धुआं", e: "Ash Grey", c: "#8E8E8E", s: "Himalayan mist, secondary text", u: "Muted Text" },
+                        { h: "चन्दन", e: "Sandalwood", c: "#C19A6B", s: "Sacred wood, divider lines", u: "Dividers" },
+                        { h: "ईंट", e: "Harappan Brick", c: "#8D4024", s: "Archaeological heritage", u: "History Blocks" },
+                        { h: "मुल्तानी", e: "Fuller's Earth", c: "#E1C699", s: "Natural clay, paper textures", u: "Vellum Effect" },
+                        { h: "आकाश", e: "Sky over Thar", c: "#87CEEB", s: "Openness, digital connectivity", u: "Blue Accent" }
+                    ];
+                </script>
+                <div id="earth-suite-container" class="contents-placeholder d-contents"></div>
+            </div>
+
+            <!-- GROUP 3: TEXTILES & PIGMENTS -->
+            <div class="color-group-title">Textiles & Pigments</div>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <script>
+                    const textileSuite = [
+                        { h: "गुलाबी", e: "Jaipur Pink", c: "#EF817D", s: "Architecture of Jaipur, soft UI", u: "Secondary Buttons" },
+                        { h: "बैंगनी", e: "Jamuni Purple", c: "#4B0082", s: "Royal silk, rich dropdowns", u: "Premium UI" },
+                        { h: "रानी", e: "Rani Pink", c: "#E91E63", s: "Feminine strength, festivals", u: "Highlights" },
+                        { h: "पीताम्बर", e: "Turmeric Yellow", c: "#FFC107", s: "Auspicious, notifications", u: "Info Alerts" },
+                        { h: "नील-दर्पण", e: "Indigo Blue", c: "#1A237E", s: "Traditional dye, depth", u: "Links/Hover" },
+                        { h: "तोता", e: "Parrot Green", c: "#8BC34A", s: "Mithila art, nature", u: "Icons" },
+                        { h: "सिन्दूर", e: "Sindoor Orange", c: "#FF4500", s: "Rituals, energy", u: "Alert Icons" },
+                        { h: "मखमली", e: "Velvet Maroon", c: "#800000", s: "Heritage borders", u: "Kanjeevaram Borders" },
+                        { h: "मूंगा", e: "Coral Reef", c: "#FF7F50", s: "Marine heritage", u: "Subtle Gradients" }
+                    ];
+                </script>
+                <div id="textile-suite-container" class="contents-placeholder d-contents"></div>
+            </div>
+
+            <!-- GROUP 4: FLORA & FAUNA (THE VANA SUITE) -->
+            <div class="color-group-title">Vana (The Forest Suite)</div>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <script>
+                    const vanaSuite = [
+                        { h: "पलाश", e: "Flame Forest", c: "#FF5722", s: "Flame of the forest flower", u: "Action Bars" },
+                        { h: "नीम", e: "Neem Leaf", c: "#2E7D32", s: "Medicinal green, health portals", u: "Wellness UI" },
+                        { h: "मयूर", e: "Peacock Teal", c: "#008080", s: "National bird elegance", u: "Headers" },
+                        { h: "कमल", e: "Padma Pink", c: "#F06292", s: "National flower, organic cards", u: "Component Border" },
+                        { h: "तुलसी", e: "Basil Green", c: "#4CAF50", s: "Home & health", u: "User Profile" },
+                        { h: "बेल", e: "Aegle Green", c: "#7CB342", s: "Sacred fruit", u: "List Icons" }
+                    ];
+                </script>
+                <div id="vana-suite-container" class="contents-placeholder d-contents"></div>
+            </div>
+
+            <!-- GROUP 5: METALLURGY (DHAATU) -->
+            <div class="color-group-title">Dhaatu (Metallurgy)</div>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <script>
+                    const dhaatuSuite = [
+                        { h: "तांबा", e: "Tamra Copper", c: "#B87333", s: "Ancient plates, search inputs", u: "Input Borders" },
+                        { h: "कांसा", e: "Bronze Age", c: "#CD7F32", s: "Iconography, statues", u: "Medals/Badges" },
+                        { h: "लोहा", e: "Wootz Iron", c: "#434343", s: "Sword-making history", u: "Dark Backgrounds" },
+                        { h: "रजत", e: "Rajat Silver", c: "#C0C0C0", s: "Inlay work (Bidriware)", u: "Dividers" },
+                        { h: "पीतल", e: "Peetal Brass", c: "#D1B26F", s: "Kitchenware, daily life", u: "Warning/Notice" },
+                        { h: "कंचन", e: "Pure Gold", c: "#FFD700", s: "Sovereign value", u: "Main Highlights" }
+                    ];
+                </script>
+                <div id="dhaatu-suite-container" class="contents-placeholder d-contents"></div>
+            </div>
+
+            <!-- GROUP 6: THE MANUSCRIPT (POTHI) -->
+            <div class="color-group-title">Pothi (Manuscript Tones)</div>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <script>
+                    const pothiSuite = [
+                        { h: "काली", e: "Ink Black", c: "#000000", s: "Manuscript text", u: "Primary Text" },
+                        { h: "स्याही", e: "Scribe Blue", c: "#0D47A1", s: "Formal signatures", u: "Hyperlinks" },
+                        { h: "ताड़", e: "Palm Leaf", c: "#F5F5DC", s: "Ancient scrolls", u: "Inner Sections" },
+                        { h: "कागज़", e: "Handmade Paper", c: "#FAF9F6", s: "Khadi paper texture", u: "Full Background" },
+                        { h: "भोजपत्र", e: "Birch Bark", c: "#F7E7CE", s: "Himalayan manuscript base", u: "Hero Sections" }
+                    ];
+                </script>
+                <div id="pothi-suite-container" class="contents-placeholder d-contents"></div>
+            </div>
+
+            <script>
+                // Render function
+                function renderColors(data, containerId) {
+                    const container = document.getElementById(containerId);
+                    data.forEach(item => {
+                        const col = document.createElement('div');
+                        col.className = 'col';
+                        col.innerHTML = `
+                            <div class="color-card">
+                                <div class="color-swatch" style="background-color: ${item.c};"></div>
+                                <div class="color-info">
+                                    <span class="color-name-hindi">${item.h}</span>
+                                    <span class="color-name-en">${item.e}</span>
+                                    <span class="color-hex">${item.c}</span>
+                                    <p class="source-desc">${item.s}</p>
+                                    <span class="use-case-tag">${item.u}</span>
+                                </div>
+                            </div>
+                        `;
+                        container.appendChild(col);
+                    });
+                }
+
+                // Initial Execution
+                window.onload = () => {
+                    renderColors(stateSuite, 'state-suite-container');
+                    renderColors(earthSuite, 'earth-suite-container');
+                    renderColors(textileSuite, 'textile-suite-container');
+                    renderColors(vanaSuite, 'vana-suite-container');
+                    renderColors(dhaatuSuite, 'dhaatu-suite-container');
+                    renderColors(pothiSuite, 'pothi-suite-container');
+                };
+            </script>
+
+            <div class="jali-divider"></div>
+
+            <footer class="text-center py-4">
+                <p class="small text-muted text-uppercase letter-spacing-2">
+                    Varna-Kosh Version 1.0 • Indic Design Standards 2026
+                </p>
+            </footer>
+        </div>
+    </div>
+
+</body>
+
+</html>

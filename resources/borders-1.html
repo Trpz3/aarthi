@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Ornamental Borders & Frames</title>
+    <!-- Bootstrap CSS for layout -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4eee1;
+            font-family: 'Georgia', serif;
+            padding: 50px 0;
+            color: #3e2723;
+        }
+
+        .container {
+            max-width: 1000px;
+        }
+
+        .showcase-card {
+            background: white;
+            padding: 40px;
+            margin-bottom: 50px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+
+        .border-title {
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 25px;
+            color: #5d4037;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .content-box {
+            padding: 30px;
+            text-align: center;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+        }
+
+        /* --- 1. Gopuram Temple Border (Stepped Pyramid) --- */
+        .border-gopuram {
+            border: 10px solid transparent;
+            border-image: radial-gradient(circle, #b71c1c 20%, transparent 20%),
+                linear-gradient(to right, #ffb300, #ffb300);
+            border-image-slice: 1;
+            outline: 4px solid #b71c1c;
+            outline-offset: 5px;
+        }
+
+        /* --- 2. Madhubani Art Border (Geometric & Floral) --- */
+        .border-madhubani {
+            border: 15px solid #000;
+            padding: 5px;
+            background: repeating-linear-gradient(45deg, #fff, #fff 10px, #e91e63 10px, #e91e63 20px);
+            position: relative;
+        }
+
+        .border-madhubani::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 2px solid #000;
+        }
+
+        /* --- 3. Hoysala Stone Lattice (Belur Style) --- */
+        .border-jaali {
+            border: 12px solid #d7ccc8;
+            background-color: #ffffff;
+            background-image: radial-gradient(#d7ccc8 2px, transparent 2px);
+            background-size: 20px 20px;
+            border-style: double;
+        }
+
+        /* --- 4. Warli Tribal Border (Stick Figures/Triangles) --- */
+        .border-warli {
+            border: 8px solid #4e342e;
+            position: relative;
+            background: #fff;
+        }
+
+        .border-warli::before {
+            content: "▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼";
+            position: absolute;
+            top: -25px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: #4e342e;
+            font-size: 12px;
+        }
+
+        /* --- 5. Banarasi Zari (Gold Brocade) --- */
+        .border-banarasi-zari {
+            border: 15px solid #ffd700;
+            border-image: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c) 1;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --- 6. Ajrakh Print Border (Block Print) --- */
+        .border-ajrakh {
+            border: 20px solid #7b1113;
+            background-image:
+                radial-gradient(circle at 50% 50%, #212121 10%, transparent 10%),
+                radial-gradient(circle at 0% 50%, #212121 10%, transparent 10%),
+                radial-gradient(circle at 100% 50%, #212121 10%, transparent 10%);
+            background-size: 30px 30px;
+            border-style: inset;
+        }
+
+        /* --- 7. South Indian Temple Pillar (Dravidian) --- */
+        .border-pillar {
+            border-left: 20px solid #5d4037;
+            border-right: 20px solid #5d4037;
+            border-top: 10px solid #8d6e63;
+            border-bottom: 10px solid #8d6e63;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- 8. Lotus Petal Border (Padma) --- */
+        .border-lotus {
+            border: 10px solid #f06292;
+            border-radius: 50px 10px 50px 10px;
+            background: radial-gradient(circle, #fce4ec 0%, #ffffff 70%);
+        }
+
+        /* --- 9. Rajasthani Jharokha (Window Frame) --- */
+        .border-jharokha {
+            border: 10px solid #e67e22;
+            border-top: 40px solid #e67e22;
+            border-radius: 50% 50% 0 0 / 20% 20% 0 0;
+            position: relative;
+        }
+
+        .border-jharokha::after {
+            content: '⬥';
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 20px;
+        }
+
+        /* --- 10. Peacock Plume (Mayura) --- */
+        .border-peacock {
+            border: 10px solid #004d40;
+            outline: 5px solid #0288d1;
+            background: linear-gradient(135deg, #ffffff 0%, #e1f5fe 100%);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold">Heritage Borders of India</h1>
+            <p class="lead">CSS-based ornamental frames inspired by temple architecture and tribal art.</p>
+        </div>
+
+        <div class="row">
+            <!-- 1. Gopuram -->
+            <div class="col-md-6">
+                <h5 class="border-title">1. Temple Gopuram</h5>
+                <div class="showcase-card border-gopuram">
+                    <div class="content-box">Inspiration: Dravidian Temple Entrances</div>
+                </div>
+            </div>
+
+            <!-- 2. Madhubani -->
+            <div class="col-md-6">
+                <h5 class="border-title">2. Madhubani Art</h5>
+                <div class="showcase-card border-madhubani">
+                    <div class="content-box">Inspiration: Mithila Folk Paintings</div>
+                </div>
+            </div>
+
+            <!-- 3. Hoysala Lattice -->
+            <div class="border-demo-item">
+                <h5 class="border-title">3. Hoysala Lattice</h5>
+                <div class="showcase-card border-jaali">
+                    <div class="content-box">Inspiration: Indo-Islamic Lattice Work</div>
+                </div>
+            </div>
+
+            <!-- 4. Warli -->
+            <div class="col-md-6">
+                <h5 class="border-title">4. Warli Tribal</h5>
+                <div class="showcase-card border-warli">
+                    <div class="content-box">Inspiration: Sahyadri Tribal Cave Art</div>
+                </div>
+            </div>
+
+            <!-- 5. Banarasi Zari -->
+            <div class="col-md-6">
+                <h5 class="border-title">5. Banarasi Zari</h5>
+                <div class="showcase-card border-banarasi-zari">
+                    <div class="content-box">Inspiration: Metallic Gold Silk Borders</div>
+                </div>
+            </div>
+
+            <!-- 6. Ajrakh Block -->
+            <div class="col-md-6">
+                <h5 class="border-title">6. Ajrakh Print</h5>
+                <div class="showcase-card border-ajrakh">
+                    <div class="content-box">Inspiration: Kutch Block Printing</div>
+                </div>
+            </div>
+
+            <!-- 7. Temple Pillar -->
+            <div class="col-md-6">
+                <h5 class="border-title">7. Dravidian Pillar</h5>
+                <div class="showcase-card border-pillar">
+                    <div class="content-box">Inspiration: Stone Carved Pillars</div>
+                </div>
+            </div>
+
+            <!-- 8. Lotus Padma -->
+            <div class="col-md-6">
+                <h5 class="border-title">8. Lotus (Padma)</h5>
+                <div class="showcase-card border-lotus">
+                    <div class="content-box">Inspiration: Sacred Lotus Petals</div>
+                </div>
+            </div>
+
+            <!-- 9. Jharokha -->
+            <div class="col-md-6">
+                <h5 class="border-title">9. Rajasthani Jharokha</h5>
+                <div class="showcase-card border-jharokha">
+                    <div class="content-box">Inspiration: Royal Balcony Windows</div>
+                </div>
+            </div>
+
+            <!-- 10. Peacock Plume -->
+            <div class="col-md-6">
+                <h5 class="border-title">10. Mayura (Peacock)</h5>
+                <div class="showcase-card border-peacock">
+                    <div class="content-box">Inspiration: The National Bird colors</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

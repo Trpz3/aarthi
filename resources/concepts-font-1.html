@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lipi-Srishti: Indian Font Concepts</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #faf7f2;
+            color: #2d2d2d;
+            padding: 50px 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 40px;
+            background: #4e342e;
+            color: #d4af37;
+            border-bottom: 10px solid #d4af37;
+        }
+
+        .font-row {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .font-row:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .font-preview {
+            flex: 1;
+            font-size: 5rem;
+            line-height: 1;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .font-meta {
+            flex: 1;
+            padding-left: 50px;
+            border-left: 2px solid #f0f0f0;
+        }
+
+        .font-name {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #8b0000;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .font-desc {
+            font-size: 0.95rem;
+            color: #6d4c41;
+            line-height: 1.6;
+        }
+
+        /* --- 1. MAYURA (Peacock Curve) --- */
+        .mayura-char {
+            color: #006064;
+            font-style: italic;
+            position: relative;
+            text-shadow: 2px 2px 0px #00acc1;
+        }
+
+        .mayura-char::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 10px;
+            height: 10px;
+            background: #ffd600;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #006064;
+        }
+
+        /* --- 2. GOPURAM (Temple Silhouette) --- */
+        .gopuram-char {
+            font-weight: 900;
+            color: #5d4037;
+            text-transform: uppercase;
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+            background: linear-gradient(to bottom, #8d6e63, #3e2723);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding: 0 5px;
+        }
+
+        /* --- 3. TALAPATRA (Palm Leaf Scratch) --- */
+        .talapatra-char {
+            font-family: serif;
+            color: #3e2723;
+            border-bottom: 1px solid #8d6e63;
+            letter-spacing: -2px;
+            transform: scaleY(1.2);
+            filter: contrast(150%);
+        }
+
+        /* --- 4. ZARI-BHAASH (Golden Thread) --- */
+        .zari-char {
+            font-weight: 300;
+            color: #d4af37;
+            border: 1px dashed #d4af37;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+        }
+
+        /* --- 5. RANG-REKHA (Liquid Henna) --- */
+        .rang-char {
+            font-family: cursive;
+            color: #6d4c41;
+            filter: blur(0.5px);
+            text-decoration: underline wavy #bf360c;
+        }
+
+        /* --- 6. SHILA-AKSHAR (Stone Inscription) --- */
+        .shila-char {
+            font-weight: 900;
+            color: #bdbdbd;
+            text-shadow: -2px -2px 0 #fff, 2px 2px 0 #424242;
+            letter-spacing: 10px;
+        }
+
+        /* --- 7. CHAKRA (Circular Script) --- */
+        .chakra-char {
+            border: 4px double #1a237e;
+            border-radius: 50%;
+            width: 90px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a237e;
+        }
+
+        /* --- 8. KHADI-WEAVE (Textile Font) --- */
+        .khadi-char {
+            color: #4e342e;
+            background: repeating-linear-gradient(45deg, #efebe9, #efebe9 2px, transparent 2px, transparent 4px);
+            padding: 0 10px;
+            font-weight: bold;
+        }
+
+        /* --- 9. MEENAKARI (Enamel Inlay) --- */
+        .meena-char {
+            font-weight: 900;
+            color: #004d40;
+            background: radial-gradient(circle, #e91e63, #004d40);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(2px 2px 0px #ffd600);
+        }
+
+        /* --- 10. JALI (Lattice Work) --- */
+        .jali-char {
+            font-weight: 900;
+            color: #3e2723;
+            -webkit-text-stroke: 1px #3e2723;
+            color: transparent;
+            background: radial-gradient(circle, #3e2723 10%, transparent 10%);
+            background-size: 5px 5px;
+            -webkit-background-clip: text;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>LIPI-SRISHTI</h1>
+        <p class="lead">10 Heritage-Inspired Font Family Concepts</p>
+    </div>
+
+    <div class="container">
+
+        <!-- 1. MAYURA -->
+        <div class="font-row">
+            <div class="font-preview">
+                <span class="mayura-char">S</span>
+                <span class="mayura-char">M</span>
+                <span class="mayura-char">A</span>
+            </div>
+            <div class="font-meta">
+                <div class="font-name">Mayura Sans</div>
+                <div class="font-desc">Inspired by the graceful neck of the Indian Peacock. Characterized by
+                    high-contrast curves and a "feather-eye" terminal dot at the peak of each letter.</div>
+            </div>
+        </div>
+
+        <!-- 2. GOPURAM -->
+        <div class="font-row">
+            <div class="font-preview">
+                <span class="gopuram-char">H</span>
+                <span class="gopuram-char">I</span>
+                <span class="gopuram-char">G</span>
+            </div>
+            <div class="font-meta">
+                <div class="font-name">Gopuram Display</div>
+                <div class="font-desc">A vertical, structural font inspired by Dravidian temple architecture. Each
+                    letter adheres to a pyramidal silhouette, reflecting the strength of stone masonry.</div>
+            </div>
+        </div>
+
+        <!-- 3. TALAPATRA -->
+        <div class="font-row">
+            <div class="font-preview">
+                <span class="talapatra-char">V</span>
+                <span class="talapatra-char">e</span>
+                <span class="talapatra-char">d</span>
+            </div>
+            <div class="font-meta">
+                <div class="font-name">Talapatra Script</div>
+                <div class="font-desc">Derived from the sharp stylus scratches on dried palm leaves. The letters are
+                    compressed and feature a distinct horizontal "anchor" line at the base.</div>
+            </div>
+        </div>
+
+        <!-- 4. ZARI -->
+        <div class="font-row">
+            <div class="font-preview">
+                <span class="zari-char">B</span>
+                <span class="zari-char">O</span>
+                <span class="zari-char">R</span>
+            </div>
+            <div class="font-meta">
+                <div class="font-name">Zari Mono</div>
+                <div class="font-desc">A circular monospaced font where letters are "stitched" into golden medallions.
+                    Perfect for luxury textile branding and heritage jewelry motifs.</div>
+            </div>
+        </div>
+
+        <!-- 5. RANG-REKHA -->
+        <div class="font-row">
+            <div class="font-preview">
+                <span class="rang-char">H</span>
+                <span class="rang-char">e</span>
+                <span class="rang-char">n</span>
+            </div>
+            <div class="font-meta">
+                <div class="font-name">Rang-Rekha</div>
+                <div class="font-desc">Mimics the flow of liquid henna (Mehendi). The letterforms are organic, slightly
+                    blurred at the edges, and always connected by a thin "trail" line.</div>
+            </div>
+        </div>
+
+        <!-- 6. SHILA -->
+        <div class="font-row">
+            <div class="font-preview">
+                <span class="shila-char">A</span>
+                <span class="shila-char">S</span>
+                <span class="shila-char">O</span>
+            </div>
+            <div class="font-meta">
+                <div class="font-name">Shila Inscription</div>
+                <div class="font-desc">A heavy, wide-set font inspired by Ashokan rock edicts. It uses "chiseled" CSS
+                    shadows to create a deep physical recession into the stone.</div>
+            </div>
+        </div>
+
+        <!-- 7. CHAKRA -->
+        <div class="font-row">
+            <div class="font-preview">
+                <span class="chakra-char">O</span>
+                <span class="chakra-char">M</span>
+                <span class="chakra-char">N</span>
+            </div>
+            <div class="font-meta">
+                <div class="font-name">Dharma Chakra</div>
+                <div class="font-desc">A spiritual, circular font where every letter sits within a double-ringed wheel.
+                    Inspired by the iconography of the Ashoka Chakra.</div>
+            </div>
+        </div>
+
+        <!-- 8. KHADI -->
+        <div class="font-row">
+            <div class="font-preview">
+                <span class="khadi-char">S</span>
+                <span class="khadi-char">I</span>
+                <span class="khadi-char">L</span>
+            </div>
+            <div class="font-meta">
+                <div class="font-name">Khadi Slab</div>
+                <div class="font-desc">A textile-inspired font that features a cross-hatch texture. The letters look
+                    like they have been woven into the fabric rather than printed on it.</div>
+            </div>
+        </div>
+
+        <!-- 9. MEENAKARI -->
+        <div class="font-row">
+            <div class="font-preview">
+                <span class="meena-char">G</span>
+                <span class="meena-char">E</span>
+                <span class="meena-char">M</span>
+            </div>
+            <div class="font-meta">
+                <div class="font-name">Meenakari Enamel</div>
+                <div class="font-desc">A high-gloss, colorful font reflecting the enamel jewelry tradition. It features
+                    intense gradients of teal and pink with golden outlines.</div>
+            </div>
+        </div>
+
+        <!-- 10. JALI -->
+        <div class="font-row">
+            <div class="font-preview">
+                <span class="jali-char">M</span>
+                <span class="jali-char">A</span>
+                <span class="jali-char">Z</span>
+            </div>
+            <div class="font-meta">
+                <div class="font-name">Jali Lattice</div>
+                <div class="font-desc">A "stencil" style font inspired by Islamic and Rajasthani stone lattice windows.
+                    The letters are defined by the "holes" in the pattern rather than solid lines.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer text-center mt-5 mb-5 text-muted">
+        <p>Design Study: Using CSS Box-Model, Clip-Paths, and Gradients to Define New Letterform Identities.</p>
+    </div>
+
+</body>
+
+</html>

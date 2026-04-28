@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Gov Showcase</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+        :root {
+            --color-chaitanya-white: #fff;
+            --color-kesari-saffron: #ff9933;
+            --color-bharat-green: #138808;
+            --color-shila-charcoal: #333;
+            --color-primary: #1a1a1a;
+            --color-border: #ddd;
+            --color-text-muted: #777;
+            --color-kumkum-red: #b71c1c;
+            --color-temple-gold: #c9a227;
+            --color-zari-gold: #d4af37;
+
+            --spacing-16: 16px;
+            --spacing-20: 20px;
+            --spacing-24: 24px;
+            --spacing-32: 32px;
+            --spacing-40: 40px;
+
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            background: #fafafa;
+        }
+
+        .container-heritage {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .gov-showcase {
+            padding: 0 0 300px 0;
+        }
+
+        /* Masthead */
+        .royal-mast {
+            background: var(--color-chaitanya-white);
+            border-bottom: 8px solid var(--color-kesari-saffron);
+            padding: var(--spacing-16) 0;
+            text-align: center;
+            margin-bottom: var(--spacing-20);
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+        }
+
+        .royal-mast::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            width: 100%;
+            height: 8px;
+            background: var(--color-bharat-green);
+        }
+
+        .emblem-lux {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 30px;
+            border: 3px double var(--color-shila-charcoal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .gov-title-lux h1 {
+            font-size: 2.5rem;
+            letter-spacing: 4px;
+        }
+
+        /* Hero */
+        .toran-hero {
+            margin-top: var(--spacing-40);
+            padding: var(--spacing-32);
+            background: white;
+            border-radius: 0 0 200px 200px;
+            text-align: center;
+            margin-bottom: var(--spacing-40);
+            box-shadow: var(--shadow-xl);
+            position: relative;
+        }
+
+        .hero-headline-lux {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        /* Stats */
+        .inlay-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--color-border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: var(--spacing-40);
+        }
+
+        .inlay-box {
+            background: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .inlay-val {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        /* Sections */
+        .charter-heading {
+            text-align: center;
+            margin-bottom: var(--spacing-24);
+        }
+
+        .initiatives-lux {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .card {
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 900px) {
+            .inlay-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .initiatives-lux {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="gov-showcase">
+
+        <!-- Masthead -->
+        <div class="royal-mast">
+            <div class="emblem-lux">🦁</div>
+            <p>The Sovereign Seal of India</p>
+            <h1>MINISTRY OF CULTURAL PORTAL 2.0</h1>
+        </div>
+
+        <div class="container-heritage">
+
+            <!-- Hero -->
+            <div class="toran-hero">
+                <span>State Proclamation</span>
+                <h2 class="hero-headline-lux">PRADHĀN DARŚAN</h2>
+                <p>
+                    Where modern governance meets millennial logic.
+                </p>
+                <button>View Charter</button>
+                <button>State Projects</button>
+            </div>
+
+            <!-- Stats -->
+            <div class="charter-heading">
+                <h2>STATISTICS</h2>
+            </div>
+
+            <div class="inlay-grid">
+                <div class="inlay-box">
+                    <div>28</div><small>Active States</small>
+                </div>
+                <div class="inlay-box">
+                    <div>3695</div><small>Monuments</small>
+                </div>
+                <div class="inlay-box">
+                    <div>450</div><small>Grants</small>
+                </div>
+                <div class="inlay-box">
+                    <div>9.8</div><small>Dharma Index</small>
+                </div>
+            </div>
+
+            <!-- Initiatives -->
+            <div class="charter-heading">
+                <h2>PORTFOLIOS</h2>
+            </div>
+
+            <div class="initiatives-lux">
+                <div class="card">
+                    <h3>Mithila Folk-Tech</h3>
+                    <p>Digital marketplace for artisans.</p>
+                    <button>Explore</button>
+                </div>
+
+                <div class="card">
+                    <h3>Mewar Infrastructure</h3>
+                    <p>Heritage restoration using analytics.</p>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="charter-heading">
+                <h2>ALLOCATION</h2>
+            </div>
+
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Territory</th>
+                            <th>Allocation</th>
+                            <th>Index</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Karnataka</td>
+                            <td>₹120.5 Cr</td>
+                            <td>9.82</td>
+                            <td>Honored</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- FAB -->
+        <div class="fab">
+            <button onclick="alert('Petition sent')">📩</button>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

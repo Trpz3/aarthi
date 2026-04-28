@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Cultural UI Components</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #fcfaf2;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            padding: 60px 0;
+            color: #2d2d2d;
+        }
+
+        .section-title {
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #5d4037;
+            margin-bottom: 40px;
+            text-align: center;
+            border-bottom: 2px solid #d4af37;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .component-group {
+            margin-bottom: 80px;
+        }
+
+        /* --- 1. CARDS: Inspired by Folk Art & Textiles --- */
+
+        /* Madhubani Card */
+        .card-madhubani {
+            border: 10px solid #000;
+            border-image: repeating-linear-gradient(45deg, #000, #000 5px, #fff 5px, #fff 10px) 10;
+            background: #fff;
+            border-radius: 0;
+            transition: transform 0.3s;
+        }
+
+        .card-madhubani:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-madhubani .card-header {
+            background: #e91e63;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: none;
+        }
+
+        /* Royal Rajput Card */
+        .card-rajput {
+            background: #fff;
+            border-top: 15px solid #ff9800;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 10px 25px rgba(230, 126, 34, 0.2);
+            position: relative;
+        }
+
+        .card-rajput::before {
+            content: "⬥";
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ff9800;
+            font-size: 2rem;
+        }
+
+        /* --- 2. AVATARS: Dance & Warrior Styles --- */
+
+        .avatar-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.5rem;
+            position: relative;
+        }
+
+        /* Kathakali Avatar */
+        .avatar-kathakali {
+            background: #2e7d32;
+            border: 4px solid #c62828;
+            box-shadow: 0 0 0 4px #ffffff, 0 0 0 6px #000000;
+        }
+
+        /* Pagri (Turban) Avatar */
+        .avatar-turban {
+            background: #ff5722;
+            border-radius: 50% 50% 5% 5%;
+            border-top: 8px solid #ffd600;
+        }
+
+        /* Kundan Jewelry Avatar */
+        .avatar-kundan {
+            background: #ffffff;
+            color: #b8860b;
+            border: 4px solid #ffd700;
+            box-shadow: inset 0 0 10px #ffd700;
+        }
+
+        /* --- 3. BADGES: Metal & Thread work --- */
+
+        .badge-heritage {
+            padding: 8px 16px;
+            font-weight: bold;
+            border-radius: 2px;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        /* Bronze Badge */
+        .badge-bronze {
+            background-color: #cd7f32;
+            border: 1px solid #8b4513;
+            color: #fff;
+            box-shadow: 1px 1px 0px #5d4037;
+        }
+
+        /* Turmeric Badge */
+        .badge-haldi {
+            background-color: #ffd600;
+            color: #3e2723;
+            border-left: 5px solid #ff6f00;
+        }
+
+        /* Indigo Badge */
+        .badge-indigo {
+            background-color: #1a237e;
+            color: #e8eaf6;
+            border: 1px dashed #ffffff;
+        }
+
+        /* --- 4. CHIPS / TAGS: Market & Bazaar Kitsch --- */
+
+        .chip-indian {
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        /* Paan Chip */
+        .chip-paan {
+            background-color: #4caf50;
+            color: white;
+            border: 2px solid #388e3c;
+        }
+
+        .chip-paan:hover {
+            background-color: #c62828;
+        }
+
+        /* Saffron Chip */
+        .chip-saffron {
+            background-color: #ff9933;
+            color: white;
+            border-bottom: 3px solid #138808;
+        }
+
+        /* Jutti (Leather) Chip */
+        .chip-jutti {
+            background-color: #8d6e63;
+            color: #fff;
+            border-radius: 10px 40px 10px 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold mb-5" style="color: #3e2723;">Heritage Design Tokens</h1>
+
+        <!-- Avatars Section -->
+        <div class="component-group">
+            <h2 class="section-title">1. Avatars</h2>
+            <div class="avatar-container">
+                <div>
+                    <div class="avatar avatar-kathakali">K</div>
+                    <p class="small mt-2">Kathakali</p>
+                </div>
+                <div>
+                    <div class="avatar avatar-turban">P</div>
+                    <p class="small mt-2">Pagri</p>
+                </div>
+                <div>
+                    <div class="avatar avatar-kundan">S</div>
+                    <p class="small mt-2">Kundan</p>
+                </div>
+                <div>
+                    <div class="avatar" style="background: #138808; border-bottom: 5px solid #ff9933;">T</div>
+                    <p class="small mt-2">Tiranga</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cards Section -->
+        <div class="component-group">
+            <h2 class="section-title">2. Card Styles</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-5 mb-4">
+                    <div class="card card-madhubani h-100">
+                        <div class="card-header">Folk Art Interface</div>
+                        <div class="card-body">
+                            <p class="card-text">Inspired by the Mithila paintings of Bihar, this card features
+                                high-contrast borders and a vibrant header.</p>
+                            <button class="btn btn-dark btn-sm">Explore Art</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5 mb-4">
+                    <div class="card card-rajput h-100">
+                        <div class="card-body mt-3">
+                            <h5 class="card-title fw-bold">Royal Rajputana</h5>
+                            <p class="card-text">Focused on the arched architecture and the bold saffron hues of
+                                Rajasthan's warrior heritage.</p>
+                            <button class="btn btn-outline-warning btn-sm">View Palace</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Badges Section -->
+        <div class="component-group">
+            <h2 class="section-title">3. Heritage Badges</h2>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <span class="badge-heritage badge-bronze">Ancient Relic</span>
+                <span class="badge-heritage badge-haldi">Pure Turmeric</span>
+                <span class="badge-heritage badge-indigo">Natural Dye</span>
+                <span class="badge-heritage" style="background:#4a148c; color:#ffd700; border:1px solid #ffd700;">Zari
+                    Silk</span>
+            </div>
+        </div>
+
+        <!-- Chips Section -->
+        <div class="component-group">
+            <h2 class="section-title">4. Tags & Chips</h2>
+            <div class="d-flex justify-content-center flex-wrap">
+                <div class="chip-indian chip-paan">Betel Leaf</div>
+                <div class="chip-indian chip-saffron">Saffron Grade</div>
+                <div class="chip-indian chip-jutti">Leather Craft</div>
+                <div class="chip-indian" style="background: #fce4ec; color: #ad1457; border: 1px solid #ad1457;">Gulaab
+                    (Rose)</div>
+                <div class="chip-indian" style="background: #efebe9; color: #4e342e; border: 2px dotted #8d6e63;">Clay
+                    Pot</div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rājas-Lipi: Elegant Indian Typography</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f5f2;
+            color: #1a1a1a;
+            padding: 80px 0;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .header h1 {
+            font-weight: 300;
+            letter-spacing: 15px;
+            text-transform: uppercase;
+            color: #2c1e1a;
+            font-size: 2.5rem;
+        }
+
+        .header p {
+            font-style: italic;
+            color: #8d7367;
+            margin-top: 15px;
+            letter-spacing: 2px;
+        }
+
+        .font-section {
+            max-width: 900px;
+            margin: 0 auto 120px;
+            text-align: center;
+        }
+
+        .font-preview {
+            font-size: 6rem;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            transition: opacity 0.3s ease;
+        }
+
+        .font-info {
+            border-top: 1px solid #d4c5bd;
+            padding-top: 20px;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .font-name {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #5d4037;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .font-tagline {
+            font-size: 0.9rem;
+            color: #a1887f;
+            font-style: italic;
+        }
+
+        /* --- 1. RAWSILK SERIF (The Weaver's Line) --- */
+        .rawsilk-char {
+            font-weight: 200;
+            color: #4e342e;
+            letter-spacing: -5px;
+            /* Simulating a subtle silk sheen and fiber texture */
+            background: linear-gradient(135deg, #4e342e 0%, #8d6e63 50%, #4e342e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.8));
+        }
+
+        /* --- 2. HAWA MAHAL LIGHT (Architectural Airy) --- */
+        .hawa-char {
+            font-family: 'Arial Light', sans-serif;
+            font-weight: 100;
+            color: #d81b60;
+            -webkit-text-stroke: 0.5px #d81b60;
+            letter-spacing: 15px;
+            opacity: 0.8;
+            text-transform: lowercase;
+        }
+
+        /* --- 3. DARBAR SANS (Courtly Minimalism) --- */
+        .darbar-char {
+            font-weight: 700;
+            color: #1a1a1a;
+            border-left: 1px solid #d4af37;
+            padding-left: 20px;
+            line-height: 0.8;
+            text-transform: uppercase;
+        }
+
+        /* --- 4. NILGIRI HAZE (Misty Mountain) --- */
+        .nilgiri-char {
+            font-weight: 300;
+            color: #263238;
+            filter: blur(1px);
+            opacity: 0.6;
+            letter-spacing: 8px;
+        }
+
+        /* --- 5. IVORY MANUSCRIPT (Polished Legacy) --- */
+        .ivory-char {
+            font-family: 'Garamond', serif;
+            color: #2d2d2d;
+            background-color: #fffff0;
+            padding: 0 15px;
+            box-shadow: 5px 5px 0px #d4c5bd;
+            font-style: italic;
+        }
+
+        /* --- 6. LOTUS STEM (Organic Minimalist) --- */
+        .lotus-char {
+            font-weight: 100;
+            color: #2e7d32;
+            transform: scaleY(1.5);
+            display: inline-block;
+            letter-spacing: 2px;
+        }
+
+        /* --- 7. CHANDNI (Moonlight Silver) --- */
+        .chandni-char {
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 2px 2px 5px rgba(0, 0, 0, 0.1);
+            letter-spacing: 5px;
+        }
+
+        /* --- 8. MUGHLAI CURVE (Calligraphic Serif) --- */
+        .mughlai-char {
+            font-family: 'Georgia', serif;
+            font-weight: 400;
+            color: #3e2723;
+            border-bottom: 0.5px solid #d4af37;
+            padding-bottom: 5px;
+            margin: 0 5px;
+        }
+
+        /* --- 9. KASHMIR CASHMERE (Soft Luxury) --- */
+        .kashmir-char {
+            font-weight: 300;
+            color: #546e7a;
+            border-radius: 50% 50% 0 0;
+            border-top: 1px solid #cfd8dc;
+            padding-top: 10px;
+        }
+
+        /* --- 10. MARBLE INLAY (Pietra Dura) --- */
+        .marble-char {
+            font-weight: 900;
+            color: #1a1a1a;
+            position: relative;
+        }
+
+        .marble-char::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            background: #c62828;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>RĀJAS-LIPI</h1>
+        <p>A Study in Luxury, Sophistication & Indian Heritage</p>
+    </div>
+
+    <div class="container">
+
+        <!-- 1. RAWSILK SERIF -->
+        <div class="font-section">
+            <div class="font-preview">
+                <span class="rawsilk-char">Q</span>
+                <span class="rawsilk-char">R</span>
+                <span class="rawsilk-char">T</span>
+            </div>
+            <div class="font-info">
+                <div class="font-name">Rawsilk Serif</div>
+                <div class="font-tagline">Tussar texture meets high-fashion editorial spacing.</div>
+            </div>
+        </div>
+
+        <!-- 2. HAWA MAHAL -->
+        <div class="font-section">
+            <div class="font-preview">
+                <span class="hawa-char">v</span>
+                <span class="hawa-char">a</span>
+                <span class="hawa-char">y</span>
+            </div>
+            <div class="font-info">
+                <div class="font-name">Hawa Airy Light</div>
+                <div class="font-tagline">Inspired by the lattice-filtered wind of Jaipur's palaces.</div>
+            </div>
+        </div>
+
+        <!-- 3. DARBAR SANS -->
+        <div class="font-section">
+            <div class="font-preview">
+                <span class="darbar-char">N</span>
+                <span class="darbar-char">O</span>
+                <span class="darbar-char">B</span>
+            </div>
+            <div class="font-info">
+                <div class="font-name">Darbar Minimal</div>
+                <div class="font-desc">A bold, authoritative sans-serif defined by a single golden vertical axis.</div>
+            </div>
+        </div>
+
+        <!-- 4. NILGIRI HAZE -->
+        <div class="font-section">
+            <div class="font-preview">
+                <span class="nilgiri-char">M</span>
+                <span class="nilgiri-char">I</span>
+                <span class="nilgiri-char">S</span>
+            </div>
+            <div class="font-info">
+                <div class="font-name">Nilgiri Haze</div>
+                <div class="font-tagline">Ephemeral, misty letterforms inspired by southern blue mountains.</div>
+            </div>
+        </div>
+
+        <!-- 5. IVORY MANUSCRIPT -->
+        <div class="font-section">
+            <div class="font-preview">
+                <span class="ivory-char">A</span>
+                <span class="ivory-char">k</span>
+                <span class="ivory-char">s</span>
+            </div>
+            <div class="font-info">
+                <div class="font-name">Manuscript Ivory</div>
+                <div class="font-tagline">Polished, italicized forms that sit on heavy architectural shadows.</div>
+            </div>
+        </div>
+
+        <!-- 6. LOTUS STEM -->
+        <div class="font-section">
+            <div class="font-preview">
+                <span class="lotus-char">L</span>
+                <span class="lotus-char">I</span>
+                <span class="lotus-char">N</span>
+            </div>
+            <div class="font-info">
+                <div class="font-name">Lotus Vertical</div>
+                <div class="font-tagline">Elongated, slender strokes mimicking the stems of the sacred padma.</div>
+            </div>
+        </div>
+
+        <!-- 7. CHANDNI -->
+        <div class="font-section">
+            <div class="font-preview">
+                <span class="chandni-char">G</span>
+                <span class="chandni-char">L</span>
+                <span class="chandni-char">O</span>
+            </div>
+            <div class="font-info">
+                <div class="font-name">Chandni Glow</div>
+                <div class="font-tagline">Luminous, ethereal weights that bleed softly into the background.</div>
+            </div>
+        </div>
+
+        <!-- 8. MUGHLAI -->
+        <div class="font-section">
+            <div class="font-preview">
+                <span class="mughlai-char">R</span>
+                <span class="mughlai-char">i</span>
+                <span class="mughlai-char">a</span>
+            </div>
+            <div class="font-info">
+                <div class="font-name">Mughlai Script Serif</div>
+                <div class="font-tagline">Elegant calligraphic endings resting on a regal golden baseline.</div>
+            </div>
+        </div>
+
+        <!-- 9. KASHMIR CASHMERE -->
+        <div class="font-section">
+            <div class="font-preview">
+                <span class="kashmir-char">S</span>
+                <span class="kashmir-char">O</span>
+                <span class="kashmir-char">F</span>
+            </div>
+            <div class="font-info">
+                <div class="font-name">Cashmere Sans</div>
+                <div class="font-tagline">Soft-shouldered, delicate forms with light-weighted crowns.</div>
+            </div>
+        </div>
+
+        <!-- 10. MARBLE INLAY -->
+        <div class="font-section">
+            <div class="font-preview">
+                <span class="marble-char">P</span>
+                <span class="marble-char">D</span>
+                <span class="marble-char">A</span>
+            </div>
+            <div class="font-info">
+                <div class="font-name">Inlay Bold (Taj)</div>
+                <div class="font-tagline">Solid black marble forms punctuated by a single precious carnelian dot.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer text-center mt-5 mb-5 text-muted small" style="letter-spacing: 2px; text-transform: uppercase;">
+        <p>Curated by Gemini • Aesthetic Typography Series 2026</p>
+    </div>
+
+</body>
+
+</html>

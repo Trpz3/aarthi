@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Heritage Modal Suite</title>
+    <!-- Bootstrap CSS for Modal functionality -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f5f5f0;
+            font-family: 'Georgia', serif;
+            padding: 50px 0;
+        }
+
+        .demo-btn-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        /* --- 1. Traditional Wedding Card Theme --- */
+        .modal-wedding .modal-content {
+            background-color: #ffffff;
+            border: none;
+            border-radius: 0;
+            box-shadow: 0 0 0 8px #b71c1c, 0 0 0 12px #ffd700;
+            padding: 20px;
+        }
+
+        .modal-wedding .modal-header {
+            border-bottom: 2px solid #f4e1d2;
+            text-align: center;
+            display: block;
+        }
+
+        .modal-wedding .modal-title {
+            color: #b71c1c;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .modal-wedding .wedding-symbol {
+            font-size: 2rem;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+
+        .modal-wedding .btn-primary {
+            background-color: #b71c1c;
+            border: 1px solid #ffd700;
+            border-radius: 0;
+            font-weight: bold;
+        }
+
+        /* --- 2. Vintage Postal Theme (Dak Ghar) --- */
+        .modal-postal .modal-content {
+            background-color: #f3e5ab;
+            /* Inland Letter Yellow */
+            border: 2px dashed #d32f2f;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .modal-postal .modal-header {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            background: repeating-linear-gradient(-45deg,
+                    #d32f2f,
+                    #d32f2f 10px,
+                    #ffffff 10px,
+                    #ffffff 20px,
+                    #1976d2 20px,
+                    #1976d2 30px,
+                    #ffffff 30px,
+                    #ffffff 40px);
+            height: 15px;
+            padding: 0;
+        }
+
+        .modal-postal .postmark {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 80px;
+            height: 80px;
+            border: 2px solid #5d4037;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            color: #5d4037;
+            text-transform: uppercase;
+            transform: rotate(15deg);
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .modal-postal .modal-body {
+            font-family: 'Courier New', Courier, monospace;
+            color: #2c3e50;
+        }
+
+        .modal-postal .btn-secondary {
+            background-color: #5d4037;
+            border: none;
+        }
+
+        /* --- 3. Ancient Text Book (Palm Leaf/Parchment) --- */
+        .modal-shastra .modal-content {
+            background-color: #e8d5b5;
+            background-image: linear-gradient(to bottom, transparent 95%, rgba(0, 0, 0, 0.05) 95%);
+            background-size: 100% 30px;
+            border: none;
+            border-left: 15px solid #8d6e63;
+            border-right: 15px solid #8d6e63;
+            border-radius: 0;
+            box-shadow: 10px 0 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-shastra .modal-header {
+            border: none;
+            justify-content: center;
+        }
+
+        .modal-shastra .modal-title {
+            font-family: 'Times New Roman', serif;
+            font-weight: 900;
+            color: #3e2723;
+            border-bottom: 3px double #3e2723;
+        }
+
+        .modal-shastra .modal-body {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #3e2723;
+            text-align: justify;
+        }
+
+        .modal-shastra .btn-close {
+            filter: sepia(1) saturate(5);
+        }
+
+        /* --- Buttons to trigger --- */
+        .btn-heritage {
+            padding: 15px 30px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .trigger-wedding {
+            background: #b71c1c;
+            color: white;
+            border: 2px solid #ffd700;
+        }
+
+        .trigger-postal {
+            background: #1976d2;
+            color: white;
+            border: 2px solid #d32f2f;
+        }
+
+        .trigger-shastra {
+            background: #8d6e63;
+            color: white;
+            border: 2px solid #3e2723;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container text-center">
+        <h1 class="mb-4">Indian Heritage Modal Themes</h1>
+        <p class="lead">Click the buttons below to preview modals inspired by traditional media.</p>
+
+        <div class="demo-btn-container">
+            <button class="btn btn-heritage trigger-wedding" data-bs-toggle="modal" data-bs-target="#weddingModal">
+                Wedding Card Theme
+            </button>
+            <button class="btn btn-heritage trigger-postal" data-bs-toggle="modal" data-bs-target="#postalModal">
+                Postal Inland Theme
+            </button>
+            <button class="btn btn-heritage trigger-shastra" data-bs-toggle="modal" data-bs-target="#shastraModal">
+                Ancient Manuscript Theme
+            </button>
+        </div>
+    </div>
+
+    <!-- Wedding Modal -->
+    <div class="modal fade modal-wedding" id="weddingModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="wedding-symbol">❈</div>
+                    <h5 class="modal-title">Subha Vivaha</h5>
+                </div>
+                <div class="modal-body text-center">
+                    <p>We cordially invite you to celebrate the auspicious occasion of our new digital interface launch.
+                    </p>
+                    <p class="small text-muted">Auspicious Colors: Kumkum & Turmeric</p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button type="button" class="btn btn-primary px-5" data-bs-dismiss="modal">ACCEPT INVITE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Postal Modal -->
+    <div class="modal fade modal-postal" id="postalModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="postmark">BENGALURU GPO<br>APR 13 1985</div>
+                <div class="modal-header"></div>
+                <div class="modal-body p-5">
+                    <h5 class="mb-4 fw-bold">To: The User,</h5>
+                    <p>Hope this message finds you in good health and high spirits. We are writing to inform you that
+                        your request has been received and processed at our headquarters.</p>
+                    <p>Yours truly,<br>The Dak Ghar Team</p>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close Letter</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shastra Modal -->
+    <div class="modal fade modal-shastra" id="shastraModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Ancient Wisdom</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>तस्मादसक्तः सततं कार्यं कर्म समाचर ।<br>
+                        असक्तो ह्याचरन्कर्म परमाप्नोति पूरुषः ॥</p>
+                    <hr>
+                    <p>This modal is designed to mimic the horizontal flow of a palm-leaf manuscript (Pothi). The wooden
+                        borders on the sides represent the protective covers traditionally used for these texts.</p>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Understood</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

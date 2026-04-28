@@ -1,0 +1,72 @@
+/* =========================================
+   VARNA (COLORS) UTILITY SYSTEM
+   Heritage Palette Utility Classes
+   ========================================= */
+
+/* 1. TEXT COLORS (.tc-*) */
+.tc-primary { color: var(--color-primary); }
+.tc-primary-hover { color: var(--color-primary-hover); }
+.tc-saffron { color: var(--color-saffron); }
+.tc-gold { color: var(--color-gold-accent); }
+.tc-text { color: var(--color-text); }
+.tc-text-muted { color: var(--color-text-muted); }
+
+/* Identity & State */
+.tc-kesari { color: var(--color-kesari-saffron); }
+.tc-chaitanya { color: var(--color-chaitanya-white); }
+.tc-bharat-green { color: var(--color-bharat-green); }
+.tc-dharma-navy { color: var(--color-dharma-navy); }
+.tc-temple-gold { color: var(--color-temple-gold); }
+.tc-kumkum-red { color: var(--color-kumkum-red); }
+
+/* Earth & Stone */
+.tc-sandstone { color: var(--color-sandstone); }
+.tc-terracotta { color: var(--color-terracotta); }
+.tc-shila { color: var(--color-shila-charcoal); }
+.tc-parchment { color: var(--color-parchment); }
+.tc-zari { color: var(--color-zari-gold); }
+
+/* Pigments */
+.tc-jaipur-pink { color: var(--color-jaipur-pink); }
+.tc-jamuni { color: var(--color-jamuni-purple); }
+.tc-rani { color: var(--color-rani-pink); }
+.tc-haldi { color: var(--color-turmeric-yellow); }
+.tc-indigo { color: var(--color-indigo-blue); }
+
+/* 2. BACKGROUND COLORS (.bg-*) */
+.bg-primary { background-color: var(--color-primary); }
+.bg-saffron { background-color: var(--color-saffron); }
+.bg-surface { background-color: var(--color-surface); }
+.bg-surface-textured { background-color: var(--color-surface-textured); }
+.bg-background { background-color: var(--color-background); }
+
+/* Identity Backgrounds */
+.bg-kesari { background-color: var(--color-kesari-saffron); }
+.bg-chaitanya { background-color: var(--color-chaitanya-white); }
+.bg-bharat-green { background-color: var(--color-bharat-green); }
+.bg-dharma-navy { background-color: var(--color-dharma-navy); }
+.bg-temple-gold { background-color: var(--color-temple-gold); }
+.bg-kumkum-red { background-color: var(--color-kumkum-red); }
+
+/* Earth Backgrounds */
+.bg-sandstone { background-color: var(--color-sandstone); }
+.bg-terracotta { background-color: var(--color-terracotta); }
+.bg-shila { background-color: var(--color-shila-charcoal); }
+.bg-bone { background-color: var(--color-bone-white); }
+.bg-handmade-paper { background-color: var(--color-handmade-paper); }
+
+/* Special Textures */
+.bg-paper-texture {
+  background-image: var(--texture-paper);
+}
+
+/* 3. BORDER COLORS (.bc-*) */
+.bc-primary { border-color: var(--color-primary); }
+.bc-saffron { border-color: var(--color-saffron); }
+.bc-gold { border-color: var(--color-gold-accent); }
+.bc-border { border-color: var(--color-border); }
+
+.bc-kesari { border-color: var(--color-kesari-saffron); }
+.bc-bharat-green { border-color: var(--color-bharat-green); }
+.bc-kumkum-red { border-color: var(--color-kumkum-red); }
+.bc-zari { border-color: var(--color-zari-gold); }

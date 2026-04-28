@@ -1,0 +1,494 @@
+/* Base Input Reset */
+.input {
+  display: block;
+  width: 100%;
+  padding: var(--spacing-3) var(--spacing-4);
+  font-family: inherit;
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  transition: all var(--transition-fast);
+  outline: none;
+}
+.input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-shadow);
+}
+.form-label {
+  display: inline-block;
+  margin-bottom: var(--spacing-2);
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: 0.5px;
+}
+.form-group {
+  margin-bottom: var(--spacing-6);
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================
+   HERITAGE MODIFIER CLASSES (SOFT UI)
+   ========================================= */
+
+/* --- 1. Lekhanam (Text Inputs) --- */
+.input-sanskrit {
+  border: none;
+  background-color: var(--color-surface-hover);
+  border-left: 4px solid var(--color-secondary);
+  border-radius: var(--border-radius-sm);
+  box-shadow: inset 2px 2px 5px var(--color-shadow), inset -2px -2px 5px var(--color-shadow-highlight);
+  font-style: italic;
+  font-family: var(--font-heading);
+}
+.input-sanskrit:focus {
+  background-color: var(--color-surface);
+  border-left-color: var(--color-primary);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.input-heritage {
+  border: none;
+  border-bottom: 2px solid var(--color-sandalwood);
+  border-radius: var(--border-radius-sm) var(--border-radius-sm) 0 0;
+  background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-sandstone) 150%);
+  box-shadow: inset 0 -2px 5px rgba(0,0,0,0.02);
+}
+.input-heritage:focus {
+  border-bottom-color: var(--color-kumkum-red);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.date-copper {
+  border: none;
+  background: var(--color-surface);
+  color: var(--color-tamra-copper);
+  font-weight: bold;
+  font-family: monospace;
+  font-size: var(--font-size-lg);
+  border-radius: var(--border-radius-md);
+  box-shadow: inset 3px 3px 6px var(--color-shadow), inset -3px -3px 6px var(--color-shadow-highlight);
+  padding: var(--spacing-3);
+  text-align: center;
+  transition: all 0.3s;
+}
+.date-copper:focus {
+  box-shadow: inset 1px 1px 3px var(--color-shadow), inset -1px -1px 3px var(--color-shadow-highlight);
+}
+
+/* --- 2. Nishchaya (Select Menus) --- */
+.select-vastu {
+  appearance: none;
+  border: none;
+  background-color: var(--color-surface);
+  border-radius: var(--border-radius-md);
+  clip-path: polygon(0% 0%, 100% 0%, 100% 85%, 95% 100%, 0% 100%);
+  box-shadow: 4px 4px 10px var(--color-shadow), -4px -4px 10px var(--color-shadow-highlight);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235d4037' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.2rem center;
+  padding-right: 2.5rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.select-brass {
+  appearance: none;
+  border: 1px solid rgba(212, 175, 55, 0.3); /* Temple Gold translucent */
+  border-radius: var(--border-radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.08); /* Gold soft glow */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23d4af37' d='M0 0l6 6 6-6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.2rem center;
+  padding-right: 2.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.select-brass:hover {
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.15);
+}
+
+/* --- 3. Kala (Checkboxes & Radios) --- */
+.kala-group {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  margin-bottom: var(--spacing-2);
+  cursor: pointer;
+}
+.kala-group span {
+  font-weight: 500;
+  color: var(--color-text-muted);
+  transition: color 0.2s;
+}
+.check-rangoli {
+  appearance: none;
+  width: 1.5rem; height: 1.5rem;
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.08), inset -2px -2px 5px rgba(255,255,255,0.8);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.check-rangoli:checked {
+  background-color: var(--color-rani-pink);
+  box-shadow: 0 4px 10px rgba(233, 30, 99, 0.3);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 2L14.5 9H21L15.5 13L18 20L12 16L6 20L8.5 13L3 9H9.5L12 2Z'/%3E%3C/svg%3E");
+  background-size: 80%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.check-rangoli:checked + span {
+  color: var(--color-rani-pink);
+}
+
+.radio-mehandi {
+  appearance: none;
+  width: 1.6rem; height: 1.6rem;
+  border-radius: 0 50% 50% 50%; /* Paisley drop shape */
+  transform: rotate(-45deg);
+  background: var(--color-surface);
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.08), inset -2px -2px 5px rgba(255,255,255,0.8);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  margin: 0;
+  margin-right: 0.1rem;
+}
+.radio-mehandi:checked {
+  background-color: var(--color-neem-leaf);
+  box-shadow: 0 4px 10px rgba(46, 125, 50, 0.3);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E");
+  background-size: 70%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.radio-mehandi:checked + span {
+  color: var(--color-neem-leaf);
+}
+
+/* --- 4. Yantra (Switches & Sliders) --- */
+.switch-diya {
+  appearance: none;
+  width: 3.5rem; height: 1.8rem;
+  border-radius: 2rem;
+  background: var(--color-background);
+  box-shadow: inset 2px 2px 6px var(--color-shadow), inset -2px -2px 6px var(--color-shadow-highlight);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin: 0;
+}
+.switch-diya::after {
+  content: '';
+  position: absolute;
+  top: 3px; left: 3px;
+  width: calc(1.8rem - 6px); height: calc(1.8rem - 6px);
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.15);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.switch-diya:checked {
+  background: var(--color-flame-forest);
+  box-shadow: inset 2px 2px 6px rgba(0,0,0,0.2);
+}
+.switch-diya:checked::after {
+  transform: translateX(1.7rem);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3E%3Cpath fill='%23FF5722' d='M0-3c-1.5 2-1 4 0 4s1.5-2 0-4z'/%3E%3C/svg%3E");
+  background-size: 80%; background-position: center; background-repeat: no-repeat;
+}
+
+.switch-bell {
+  appearance: none;
+  width: 3.5rem; height: 1.8rem;
+  border-radius: 0.3rem;
+  background: var(--color-surface-hover);
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin: 0;
+}
+.switch-bell::after {
+  content: '';
+  position: absolute;
+  top: 3px; left: 3px;
+  width: calc(2rem - 6px); height: calc(1.8rem - 6px);
+  background: var(--color-terracotta);
+  border-radius: 2px;
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.switch-bell:checked {
+  background: var(--color-sandstone);
+}
+.switch-bell:checked::after {
+  transform: translateX(1.5rem);
+  background-color: var(--color-pure-gold);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z'/%3E%3C/svg%3E");
+  background-size: 80%; background-position: center; background-repeat: no-repeat;
+}
+
+.range-sitar {
+  appearance: none;
+  width: 100%; height: 8px;
+  border-radius: 4px;
+  background: var(--color-surface-hover);
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.08);
+  outline: none;
+  margin: 1rem 0;
+}
+.range-sitar::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 3px solid var(--color-secondary);
+  box-shadow: 2px 2px 8px var(--color-shadow), -2px -2px 8px var(--color-shadow-highlight);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.range-sitar::-webkit-slider-thumb:active {
+  transform: scale(0.9);
+}
+
+.range-jewelry {
+  appearance: none;
+  width: 100%; height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, var(--color-pure-gold), var(--color-temple-gold));
+  box-shadow: inset 1px 1px 4px rgba(0,0,0,0.2), 0 2px 6px rgba(212, 175, 55, 0.2);
+  outline: none;
+  margin: 1rem 0;
+}
+.range-jewelry::-webkit-slider-thumb {
+  appearance: none;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--color-chaitanya-white);
+  border: 5px solid var(--color-pure-gold);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.range-jewelry::-webkit-slider-thumb:active {
+  transform: scale(0.9);
+}
+
+/* --- 5. Lekhana Specialized (Parchment & Lunar) --- */
+
+/* Scroll Select (Palm-Leaf Manuscript) */
+.scroll-select-container {
+  position: relative;
+  width: 100%;
+}
+
+.scroll-select {
+  background: #f4e4bc; /* Parchment yellow */
+  border: 1px solid #d4c4a8;
+  border-radius: 4px;
+  padding: var(--spacing-3) var(--spacing-4);
+  font-family: 'Palatino', serif;
+  font-weight: 600;
+  color: #5d4037;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.05);
+  transition: all 0.3s;
+}
+
+.scroll-select::after {
+  content: '▼';
+  font-size: 0.8rem;
+  transition: transform 0.3s;
+}
+
+.scroll-select.open {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.scroll-select.open::after {
+  transform: rotate(180deg);
+}
+
+.scroll-options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fdf5e6;
+  border: 1px solid #d4c4a8;
+  border-top: none;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 100;
+  display: none;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  transform-origin: top;
+  animation: scroll-unfurl 0.4s ease-out;
+}
+
+.scroll-select.open + .scroll-options {
+  display: block;
+}
+
+.scroll-option {
+  padding: var(--spacing-3) var(--spacing-4);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  transition: background 0.2s;
+}
+
+.scroll-option:hover {
+  background: #eadcb9;
+}
+
+@keyframes scroll-unfurl {
+  0% { transform: scaleY(0); opacity: 0; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
+
+/* Panchang Picker (Lunar Calendar) */
+.panchang-picker {
+  background: var(--color-surface);
+  border: 2px solid var(--color-terracotta);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-6);
+  max-width: 320px;
+}
+
+.panchang-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-4);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--spacing-2);
+}
+
+.panchang-title {
+  font-family: var(--font-heading);
+  color: var(--color-terracotta);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.panchang-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.panchang-day-header {
+  font-size: 0.7rem;
+  font-weight: 900;
+  text-align: center;
+  color: var(--color-text-muted);
+  padding-bottom: 4px;
+}
+
+.panchang-date {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+
+.panchang-date:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-border);
+}
+
+.panchang-date.active {
+  background: var(--color-terracotta);
+  color: white;
+  box-shadow: 0 4px 10px rgba(184, 115, 51, 0.3);
+}
+
+.panchang-date.lunar-phase::after {
+  content: '●'; /* Symbol for moon phase */
+  font-size: 0.5rem;
+  margin-top: 2px;
+}
+
+.panchang-footer {
+  margin-top: var(--spacing-4);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+  text-align: center;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--spacing-2);
+}
+
+/* --- PRĀNA: Bloom Toggle (Lotus Unfurling) --- */
+.switch-bloom {
+  appearance: none;
+  width: 5rem; height: 2.5rem;
+  border-radius: 2.5rem;
+  background: var(--color-background);
+  position: relative;
+  cursor: pointer;
+  box-shadow: inset 3px 3px 8px var(--color-shadow), inset -3px -3px 8px var(--color-shadow-highlight);
+  transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  margin: 0;
+  overflow: hidden;
+}
+
+.switch-bloom:checked {
+  background: linear-gradient(135deg, var(--color-rani-pink), var(--color-jaipur-pink));
+}
+
+.switch-bloom::before {
+  content: '';
+  position: absolute;
+  top: 5px; left: 5px;
+  width: calc(2.5rem - 10px); height: calc(2.5rem - 10px);
+  background: white;
+  border-radius: 50%;
+  box-shadow: 2px 2px 10px rgba(0,0,0,0.15);
+  z-index: 5;
+  transition: all 0.8s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+}
+
+.switch-bloom:checked::before {
+  transform: translateX(2.5rem);
+}
+
+/* Petal/Bloom Effect */
+.switch-bloom::after {
+  content: '✿';
+  position: absolute;
+  top: 50%; left: 0%;
+  width: 100%;
+  text-align: center;
+  transform: translateY(-50%) scale(0) rotate(-45deg);
+  font-size: 2.5rem;
+  color: rgba(255, 255, 255, 0.4);
+  transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.switch-bloom:checked::after {
+  transform: translateY(-50%) scale(1.8) rotate(180deg);
+  left: -20%;
+  opacity: 0.6;
+}

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Heritage Table Suite</title>
+    <!-- Bootstrap CSS for basic grid and spacing -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f9f7f2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 60px 0;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+        }
+
+        .table-section {
+            background: #ffffff;
+            padding: 30px;
+            margin-bottom: 60px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .style-title {
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #5d4037;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+        }
+
+        /* 1. Temple Architecture (Stepped/Gopuram) */
+        .table-temple {
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
+
+        .table-temple thead th {
+            background-color: #b71c1c;
+            color: #ffd700;
+            border: none;
+            text-transform: uppercase;
+            padding: 15px;
+        }
+
+        .table-temple tbody tr {
+            background-color: #fff8e1;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+
+        .table-temple tbody tr:hover {
+            transform: scale(1.01);
+            background-color: #ffecb3;
+        }
+
+        .table-temple td {
+            padding: 15px;
+            border: none;
+            border-bottom: 3px solid #b71c1c;
+        }
+
+        /* 2. Paddy Fields (Green Gradient Layers) */
+        .table-paddy {
+            border: 2px solid #2e7d32;
+        }
+
+        .table-paddy thead th {
+            background: linear-gradient(to right, #1b5e20, #4caf50);
+            color: white;
+            padding: 15px;
+        }
+
+        .table-paddy tbody tr:nth-child(odd) {
+            background-color: #e8f5e9;
+        }
+
+        .table-paddy tbody tr:nth-child(even) {
+            background-color: #c8e6c9;
+        }
+
+        .table-paddy td {
+            border: 1px solid #a5d6a7;
+            color: #1b5e20;
+            font-weight: 500;
+        }
+
+        /* 3. Coconut Farm (Coastal Textures) */
+        .table-coconut {
+            border-radius: 15px;
+            overflow: hidden;
+            border: 5px solid #8d6e63;
+        }
+
+        .table-coconut thead th {
+            background-color: #8d6e63;
+            color: #ffffff;
+            padding: 15px;
+        }
+
+        .table-coconut tbody td {
+            background-color: #efebe9;
+            border-bottom: 1px dashed #a1887f;
+            color: #4e342e;
+        }
+
+        .table-coconut tr:hover td {
+            background-color: #d7ccc8;
+        }
+
+        /* 4. Marigold Festival (Vibrant Orange) */
+        .table-marigold {
+            border: none;
+        }
+
+        .table-marigold thead th {
+            background-color: #ff6f00;
+            color: white;
+            border-radius: 10px 10px 0 0;
+            padding: 15px;
+        }
+
+        .table-marigold tbody td {
+            border-bottom: 2px solid #ffccbc;
+            padding: 15px;
+        }
+
+        .table-marigold tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* 5. Indigo Block Print (Ajrakh Style) */
+        .table-indigo {
+            background-color: #1a237e;
+            color: white;
+        }
+
+        .table-indigo thead th {
+            border-bottom: 3px double #ffffff;
+            padding: 15px;
+            color: #9fa8da;
+        }
+
+        .table-indigo tbody td {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px;
+        }
+
+        .table-indigo tbody tr:hover {
+            background-color: #283593;
+        }
+
+        /* 6. Himalayan Slate (Monochrome Grey) */
+        .table-himalaya {
+            border: 1px solid #455a64;
+        }
+
+        .table-himalaya thead th {
+            background-color: #263238;
+            color: #eceff1;
+            padding: 15px;
+        }
+
+        .table-himalaya tbody td {
+            background-color: #cfd8dc;
+            border: 1px solid #90a4ae;
+            color: #37474f;
+        }
+
+        /* 7. Mango Orchard (Summer Yellows) */
+        .table-mango {
+            background-color: #fff9c4;
+        }
+
+        .table-mango thead th {
+            background-color: #fbc02d;
+            color: #3e2723;
+            padding: 15px;
+        }
+
+        .table-mango tbody td {
+            border-bottom: 1px solid #fdd835;
+            padding: 15px;
+        }
+
+        /* 8. Banarasi Silk (Royal Purple/Gold) */
+        .table-banarasi {
+            border: 2px solid #ffd700;
+        }
+
+        .table-banarasi thead th {
+            background-color: #4a148c;
+            color: #ffd700;
+            font-family: serif;
+            font-size: 1.1rem;
+            padding: 15px;
+        }
+
+        .table-banarasi tbody tr:nth-child(even) {
+            background-color: #f3e5f5;
+        }
+
+        .table-banarasi td {
+            border-right: 1px solid #ffd700;
+            padding: 15px;
+        }
+
+        /* 9. Thar Desert Sand (Minimalist Tan) */
+        .table-thar {
+            border-top: 4px solid #e67e22;
+        }
+
+        .table-thar thead th {
+            background-color: #fff;
+            color: #d35400;
+            padding: 15px;
+            border-bottom: 1px solid #e67e22;
+        }
+
+        .table-thar tbody td {
+            background-color: #fdf2e9;
+            padding: 15px;
+            border-bottom: 1px solid #fadbd8;
+        }
+
+        /* 10. Backwaters (Teal Flow) */
+        .table-backwaters {
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .table-backwaters thead th {
+            background-color: #008080;
+            color: #e0f2f1;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .table-backwaters tbody td {
+            background-color: #e0f2f1;
+            border-bottom: 1px solid #b2dfdb;
+            padding: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="text-center mb-5">
+            <h1 class="display-5 fw-bold" style="color: #5d4037;">The Heritage Table Collection</h1>
+            <p class="lead">10 unique data presentation styles inspired by the landscapes and traditions of India.</p>
+        </div>
+
+        <!-- 1. Temple -->
+        <div class="table-section">
+            <h5 class="style-title">1. Temple Architecture Style</h5>
+            <table class="table table-temple">
+                <thead>
+                    <tr>
+                        <th>Gopuram Level</th>
+                        <th>Deity Motif</th>
+                        <th>Region</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Level 01</td>
+                        <td>Elephant Carving</td>
+                        <td>Tamil Nadu</td>
+                        <td>Preserved</td>
+                    </tr>
+                    <tr>
+                        <td>Level 02</td>
+                        <td>Dancing Shiva</td>
+                        <td>Karnataka</td>
+                        <td>Active</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 2. Paddy Fields -->
+        <div class="table-section">
+            <h5 class="style-title">2. Paddy Fields (Green Layers)</h5>
+            <table class="table table-paddy">
+                <thead>
+                    <tr>
+                        <th>Harvest Cycle</th>
+                        <th>Rice Variety</th>
+                        <th>Water Level</th>
+                        <th>Yield</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Phase I</td>
+                        <td>Basmati Long Grain</td>
+                        <td>Optimal</td>
+                        <td>High</td>
+                    </tr>
+                    <tr>
+                        <td>Phase II</td>
+                        <td>Sona Masuri</td>
+                        <td>Moderate</td>
+                        <td>Stable</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 3. Coconut Farm -->
+        <div class="table-section">
+            <h5 class="style-title">3. Coconut Farm (Coastal)</h5>
+            <table class="table table-coconut">
+                <thead>
+                    <tr>
+                        <th>Grove ID</th>
+                        <th>Tree Height</th>
+                        <th>Coir Quality</th>
+                        <th>Last Harvest</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>KRL-09</td>
+                        <td>45 Feet</td>
+                        <td>Premium</td>
+                        <td>12-Oct-23</td>
+                    </tr>
+                    <tr>
+                        <td>KRL-12</td>
+                        <td>38 Feet</td>
+                        <td>Standard</td>
+                        <td>05-Nov-23</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="row">
+            <!-- 4. Marigold -->
+            <div class="col-md-6">
+                <h5 class="style-title">4. Marigold Festival</h5>
+                <table class="table table-marigold">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Orange Genda</td>
+                            <td>500 kg</td>
+                        </tr>
+                        <tr>
+                            <td>Yellow Genda</td>
+                            <td>300 kg</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <!-- 5. Indigo -->
+            <div class="col-md-6">
+                <h5 class="style-title">5. Indigo Block Print</h5>
+                <table class="table table-indigo">
+                    <thead>
+                        <tr>
+                            <th>Pattern</th>
+                            <th>Dye Batch</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Mandala</td>
+                            <td>#19A2</td>
+                        </tr>
+                        <tr>
+                            <td>Lotus Leaf</td>
+                            <td>#19B5</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <!-- 6. Himalaya -->
+            <div class="col-md-6">
+                <h5 class="style-title">6. Himalayan Slate</h5>
+                <table class="table table-himalaya">
+                    <thead>
+                        <tr>
+                            <th>Peak</th>
+                            <th>Altitude</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Nanda Devi</td>
+                            <td>7,816m</td>
+                        </tr>
+                        <tr>
+                            <td>Kanchenjunga</td>
+                            <td>8,586m</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <!-- 7. Mango Orchard -->
+            <div class="col-md-6">
+                <h5 class="style-title">7. Mango Orchard</h5>
+                <table class="table table-mango">
+                    <thead>
+                        <tr>
+                            <th>Variety</th>
+                            <th>Season</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Alphonso</td>
+                            <td>Apr - Jun</td>
+                        </tr>
+                        <tr>
+                            <td>Langra</td>
+                            <td>Jun - Jul</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 8. Banarasi -->
+        <div class="table-section mt-5">
+            <h5 class="style-title">8. Banarasi Silk (Royal)</h5>
+            <table class="table table-banarasi">
+                <thead>
+                    <tr>
+                        <th>Fabric Type</th>
+                        <th>Zari Percentage</th>
+                        <th>Weaving Time</th>
+                        <th>Price Tier</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Pure Katan Silk</td>
+                        <td>100% Real Gold</td>
+                        <td>15 Days</td>
+                        <td>Luxury</td>
+                    </tr>
+                    <tr>
+                        <td>Organza Saree</td>
+                        <td>Silver Tested</td>
+                        <td>08 Days</td>
+                        <td>Premium</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 9. Thar Desert -->
+        <div class="table-section">
+            <h5 class="style-title">9. Thar Desert Sand</h5>
+            <table class="table table-thar">
+                <thead>
+                    <tr>
+                        <th>Region</th>
+                        <th>Temperature</th>
+                        <th>Flora</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Jaisalmer</td>
+                        <td>42°C</td>
+                        <td>Khejri Tree</td>
+                    </tr>
+                    <tr>
+                        <td>Bikaner</td>
+                        <td>39°C</td>
+                        <td>Ber Bush</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 10. Backwaters -->
+        <div class="table-section">
+            <h5 class="style-title">10. Backwaters (Teal Flow)</h5>
+            <table class="table table-backwaters">
+                <thead>
+                    <tr>
+                        <th>Houseboat ID</th>
+                        <th>Route</th>
+                        <th>Passenger Capacity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ALPY-01</td>
+                        <td>Alleppey - Kumarakom</td>
+                        <td>08 People</td>
+                    </tr>
+                    <tr>
+                        <td>ALPY-05</td>
+                        <td>Vembanad Lake Loop</td>
+                        <td>12 People</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

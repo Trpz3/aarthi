@@ -1,0 +1,287 @@
+/* =========================================
+   CHIRA-KOSH (HERITAGE MODALS)
+   ========================================= */
+
+/* --- CORE MODAL SYSTEM --- */
+.aarthi-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.aarthi-modal-overlay.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.aarthi-modal-container {
+  max-width: 600px;
+  width: 90%;
+  position: relative;
+  transform: scale(0.9) translateY(20px);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.aarthi-modal-overlay.active .aarthi-modal-container {
+  transform: scale(1) translateY(0);
+}
+
+/* --- ARCHETYPE 1: SHUBHA VIVAHA (WEDDING) --- */
+.modal-wedding {
+  background: var(--color-chaitanya-white);
+  border: 1px solid var(--color-pure-gold);
+  box-shadow: 0 0 0 10px var(--color-kumkum-red), 0 0 30px rgba(0,0,0,0.3);
+  padding: var(--spacing-8);
+  border-radius: 0;
+}
+
+.modal-wedding .header {
+  border-bottom: 2px solid var(--color-sandstone);
+  text-align: center;
+  padding-bottom: var(--spacing-4);
+  margin-bottom: var(--spacing-6);
+}
+
+.modal-wedding .symbol {
+  font-size: 2.5rem;
+  color: var(--color-pure-gold);
+  line-height: 1;
+  margin-bottom: var(--spacing-2);
+}
+
+.modal-wedding .title {
+  font-family: var(--font-heading);
+  color: var(--color-kumkum-red);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+/* --- ARCHETYPE 2: DAK GHAR (POSTAL) --- */
+.modal-postal {
+  background: #f3e5ab; /* Inland Yellow */
+  border: 2px dashed var(--color-kumkum-red);
+  padding: var(--spacing-10);
+  border-radius: 4px;
+  position: relative;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.modal-postal::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 12px;
+  background: repeating-linear-gradient(-45deg, 
+    var(--color-kumkum-red), var(--color-kumkum-red) 10px, 
+    #fff 10px, #fff 20px, 
+    #1976d2 20px, #1976d2 30px, 
+    #fff 30px, #fff 40px);
+}
+
+.modal-postal .postmark {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  width: 90px;
+  height: 90px;
+  border: 2px solid var(--color-shila-charcoal);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  color: var(--color-shila-charcoal);
+  text-transform: uppercase;
+  transform: rotate(15deg);
+  opacity: 0.4;
+  pointer-events: none;
+  text-align: center;
+}
+
+/* --- ARCHETYPE 3: SHASTRA (MANUSCRIPT) --- */
+.modal-shastra {
+  background-color: #e8d5b5;
+  background-image: linear-gradient(to bottom, transparent 95%, rgba(0, 0, 0, 0.05) 95%);
+  background-size: 100% 30px;
+  border-left: 20px solid var(--color-harappan-brick);
+  border-right: 20px solid var(--color-harappan-brick);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  padding: var(--spacing-8);
+  color: #3e2723;
+}
+
+.modal-shastra .title {
+  text-align: center;
+  font-family: var(--font-heading);
+  border-bottom: 3px double #3e2723;
+  padding-bottom: var(--spacing-2);
+  margin-bottom: var(--spacing-4);
+}
+
+/* --- ARCHETYPE 4: MYSORE ROYAL --- */
+.modal-mysore {
+  background: #fffdf2;
+  border: 15px solid var(--color-primary);
+  border-image: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c) 1;
+  padding: var(--spacing-8);
+}
+
+.modal-mysore .title {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  text-align: center;
+  margin-bottom: var(--spacing-6);
+}
+
+/* --- ARCHETYPE 5: TRUCK ART --- */
+.modal-truck {
+  background: #000;
+  border: 6px solid var(--color-turmeric-yellow);
+  color: var(--color-turmeric-yellow);
+  padding: var(--spacing-8);
+}
+
+.modal-truck .title {
+  font-weight: 900;
+  text-shadow: 3px 3px var(--color-rani-pink), -3px -3px var(--color-indigo-blue);
+  text-transform: uppercase;
+  font-size: 2rem;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+/* --- ARCHETYPE 6: AJANTA LITHIC (STONE) --- */
+.modal-ajanta {
+  background: var(--color-sandstone);
+  color: var(--color-shila-charcoal);
+  box-shadow: inset 0 0 50px rgba(0,0,0,0.1), 0 20px 50px rgba(0,0,0,0.5);
+  border: 2px solid var(--color-ash-grey);
+  padding: var(--spacing-10);
+  border-radius: 4px;
+}
+
+.modal-ajanta .title {
+  font-weight: 800;
+  letter-spacing: 5px;
+  border-bottom: 4px solid var(--color-shila-charcoal);
+  display: inline-block;
+  margin-bottom: var(--spacing-6);
+}
+
+/* --- CLOSE BUTTONS --- */
+.modal-close-trigger {
+  cursor: pointer;
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.5rem;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+  z-index: 101;
+}
+
+.modal-close-trigger:hover {
+  opacity: 1;
+}
+
+/* --- ARCHETYPE 7: SACRED SCROLL (DRAWER) --- */
+.sacred-scroll-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 400px;
+  background: #fdf5e6;
+  border-left: 20px solid var(--color-terracotta);
+  box-shadow: -10px 0 30px rgba(0,0,0,0.2);
+  z-index: 10001;
+  transform: translateX(100%);
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  padding: var(--spacing-10);
+  background-image: 
+    linear-gradient(90deg, rgba(0,0,0,0.03) 0px, transparent 1px),
+    linear-gradient(rgba(0,0,0,0.03) 0px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.sacred-scroll-drawer.active {
+  transform: translateX(0);
+}
+
+.sacred-scroll-drawer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -25px;
+  width: 25px;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(0,0,0,0.1));
+}
+
+.sacred-scroll-drawer .drawer-title {
+  font-family: var(--font-heading);
+  color: var(--color-kumkum-red);
+  font-size: 1.8rem;
+  border-bottom: 2px solid var(--color-sandstone);
+  padding-bottom: var(--spacing-4);
+  margin-bottom: var(--spacing-6);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* --- NOTIFICATION TULSI (FLORAL TOASTS) --- */
+.notification-tulsi {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  min-width: 300px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-neem-leaf);
+  border-left: 10px solid var(--color-neem-leaf);
+  padding: var(--spacing-4) var(--spacing-6);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  z-index: 11000;
+  border-radius: 4px 20px 4px 20px; /* Floral curve */
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.notification-tulsi.active {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.notification-tulsi .icon {
+  width: 30px;
+  height: 30px;
+  background: var(--color-neem-leaf);
+  color: white;
+  border-radius: 50% 0 50% 0; /* Leaf shape */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.notification-tulsi .message {
+  font-weight: 600;
+  color: var(--color-shila-charcoal);
+  font-size: 0.9rem;
+}
+

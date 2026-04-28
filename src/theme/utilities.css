@@ -1,0 +1,33 @@
+/* =========================================
+   SŪTRA UTILITIES (THEME-AWARE UTILITIES)
+   ========================================= */
+
+/* --- 1. Backgrounds --- */
+.bg-primary { background-color: var(--color-primary) !important; color: var(--color-text-on-primary) !important; }
+.bg-secondary { background-color: var(--color-secondary) !important; color: white !important; }
+.bg-surface { background-color: var(--color-surface) !important; color: var(--color-text) !important; }
+.bg-surface-raised { background-color: var(--color-surface-raised) !important; }
+.bg-textured { background-color: var(--color-surface-textured) !important; background-image: var(--texture-paper) !important; }
+.bg-background { background-color: var(--color-background) !important; }
+
+/* --- 2. Text Colors --- */
+.text-primary { color: var(--color-primary) !important; }
+.text-secondary { color: var(--color-secondary) !important; }
+.text-highlight { color: var(--color-highlight) !important; }
+.text-main { color: var(--color-text) !important; }
+.text-muted { color: var(--color-text-muted) !important; }
+.text-on-primary { color: var(--color-text-on-primary) !important; }
+
+/* --- 3. Borders --- */
+.border-main { border: var(--border-width) solid var(--color-border) !important; }
+.border-muted { border: var(--border-width) solid var(--color-border-muted) !important; }
+.border-highlight { border: var(--border-width) solid var(--color-highlight) !important; }
+.border-primary { border: var(--border-width) solid var(--color-primary) !important; }
+
+/* --- 4. Shadows --- */
+.shadow-sm { box-shadow: var(--shadow-sm) !important; }
+.shadow-md { box-shadow: var(--shadow-md) !important; }
+.shadow-lg { box-shadow: var(--shadow-lg) !important; }
+.shadow-neumorphic { 
+    box-shadow: 10px 10px 30px var(--color-shadow), -10px -10px 30px var(--color-shadow-highlight) !important; 
+}

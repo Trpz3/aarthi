@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Heritage Form System</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #fdfaf0;
+            font-family: 'Segoe UI', serif;
+            padding: 60px 0;
+            color: #3e2723;
+        }
+
+        .container {
+            max-width: 900px;
+            background: #ffffff;
+            padding: 50px;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border-top: 10px solid #b71c1c;
+        }
+
+        .section-header {
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 40px;
+            padding-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 900;
+            color: #b71c1c;
+        }
+
+        .form-label {
+            font-weight: 700;
+            color: #5d4037;
+            margin-bottom: 8px;
+        }
+
+        /* --- 1. Text Inputs: Calligraphy & Parchment --- */
+        .input-heritage {
+            border: none;
+            border-bottom: 2px solid #8d6e63;
+            border-radius: 0;
+            background-color: #fff9f0;
+            padding: 12px 0;
+            transition: all 0.3s ease;
+        }
+
+        .input-heritage:focus {
+            box-shadow: none;
+            border-bottom-color: #b71c1c;
+            background-color: #fff;
+        }
+
+        /* --- 2. Select Menu: Brass Ornament --- */
+        .select-brass {
+            background-color: #fff;
+            border: 2px solid #d4af37;
+            border-radius: 0;
+            padding: 10px;
+            color: #3e2723;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath fill='%23d4af37' d='M0 0l4 4 4-4z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 10px;
+        }
+
+        /* --- 3. Checkboxes & Radios: Mandala Style --- */
+        .form-check-input {
+            width: 1.25em;
+            height: 1.25em;
+            margin-top: 0.15em;
+            cursor: pointer;
+        }
+
+        .form-check-input:checked {
+            background-color: #b71c1c;
+            border-color: #b71c1c;
+        }
+
+        /* Custom Circular Radio as "Bindu" */
+        .radio-bindu:checked {
+            background-color: #ff9800;
+            border-color: #ff9800;
+            box-shadow: 0 0 0 4px #fff, 0 0 0 6px #ff9800;
+        }
+
+        /* --- 4. Switches: Diya Flame --- */
+        .form-switch .form-check-input {
+            width: 2.5em;
+            background-color: #e0e0e0;
+            border-color: transparent;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3E%3Ccircle r='3' fill='white'/%3E%3C/svg%3E");
+        }
+
+        .form-switch .form-check-input:checked {
+            background-color: #ff5722;
+            /* Flame Orange */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3E%3Cpath fill='white' d='M0-3c-1.5 2-1 4 0 4s1.5-2 0-4z'/%3E%3C/svg%3E");
+        }
+
+        /* --- 5. Range Slider: Sitar String --- */
+        .range-heritage::-webkit-slider-runnable-track {
+            background: #5d4037;
+            height: 2px;
+        }
+
+        .range-heritage::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #d4af37;
+            /* Brass Thumb */
+            border: 2px solid #5d4037;
+            margin-top: -8px;
+        }
+
+        /* --- 6. Date Picker: Panchang Parchment --- */
+        .date-heritage {
+            border: 2px solid #b71c1c;
+            background: #fff8e1;
+            color: #b71c1c;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        /* Grouping containers */
+        .form-group-custom {
+            margin-bottom: 30px;
+        }
+
+        .input-group-text-heritage {
+            background: #b71c1c;
+            color: #fff;
+            border: 1px solid #b71c1c;
+            border-radius: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Heritage Form Elements</h2>
+            <p class="text-muted">Interactive components inspired by Indian artistic traditions.</p>
+        </div>
+
+        <!-- Text Inputs -->
+        <div class="section-header">Text & Input</div>
+        <div class="row">
+            <div class="col-md-6 form-group-custom">
+                <label class="form-label">Full Name (Parchment Style)</label>
+                <input type="text" class="form-control input-heritage" placeholder="e.g. Vikramaditya Singh">
+            </div>
+            <div class="col-md-6 form-group-custom">
+                <label class="form-label">Email Address</label>
+                <div class="input-group">
+                    <span class="input-group-text input-group-text-heritage">@</span>
+                    <input type="email" class="form-control input-heritage" style="padding-left: 10px;">
+                </div>
+            </div>
+        </div>
+
+        <!-- Select Menus -->
+        <div class="section-header">Selection</div>
+        <div class="row">
+            <div class="col-md-6 form-group-custom">
+                <label class="form-label">Choose Province (Brass Trim)</label>
+                <select class="form-select select-brass">
+                    <option selected disabled>Select Heritage Site</option>
+                    <option>Hampi, Karnataka</option>
+                    <option>Varanasi, Uttar Pradesh</option>
+                    <option>Ajanta, Maharashtra</option>
+                    <option>Konark, Odisha</option>
+                </select>
+            </div>
+            <div class="col-md-6 form-group-custom">
+                <label class="form-label">Date of Arrival (Panchang)</label>
+                <input type="date" class="form-control date-heritage">
+            </div>
+        </div>
+
+        <!-- Checkboxes & Radios -->
+        <div class="section-header">Choices</div>
+        <div class="row">
+            <div class="col-md-6 form-group-custom">
+                <label class="form-label d-block">Preferences (Kumkum Check)</label>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="check1" checked>
+                    <label class="form-check-label" for="check1">Traditional Music</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="check2">
+                    <label class="form-check-label" for="check2">Ayurvedic Meals</label>
+                </div>
+            </div>
+            <div class="col-md-6 form-group-custom">
+                <label class="form-label d-block">Seating Type (Bindu Radio)</label>
+                <div class="form-check">
+                    <input class="form-check-input radio-bindu" type="radio" name="flexRadioDefault" id="radio1"
+                        checked>
+                    <label class="form-check-label" for="radio1">Inner Courtyard</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input radio-bindu" type="radio" name="flexRadioDefault" id="radio2">
+                    <label class="form-check-label" for="radio2">Veranda Terrace</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Switches & Range -->
+        <div class="section-header">Controls</div>
+        <div class="row">
+            <div class="col-md-6 form-group-custom">
+                <label class="form-label d-block">Lighting State (Diya Switch)</label>
+                <div class="form-check form-switch mt-2">
+                    <input class="form-check-input" type="checkbox" id="diyaSwitch" checked>
+                    <label class="form-check-label" for="diyaSwitch">Enable Evening Lamps</label>
+                </div>
+            </div>
+            <div class="col-md-6 form-group-custom">
+                <label class="form-label">Audio Volume (Sitar Range)</label>
+                <input type="range" class="form-range range-heritage" id="customRange1">
+                <div class="d-flex justify-content-between small text-muted">
+                    <span>Shanti</span>
+                    <span>Naad</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5 text-center">
+            <button class="btn btn-lg px-5 py-3"
+                style="background-color: #b71c1c; color: white; border-radius: 0; font-weight: bold; letter-spacing: 2px;">
+                SUBMIT RECORD
+            </button>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Heritage Form System - Vol 2</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #fcf8f2;
+            font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+            padding: 60px 0;
+            color: #2e1a0e;
+        }
+
+        .container {
+            max-width: 950px;
+            background: #ffffff;
+            padding: 60px;
+            border-radius: 8px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
+            border-top: 12px solid #b38728;
+            /* Gold Border */
+        }
+
+        .section-header {
+            border-bottom: 2px solid #d4af37;
+            margin-bottom: 45px;
+            padding-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 800;
+            color: #8b0000;
+            text-align: center;
+        }
+
+        .form-label {
+            font-weight: 700;
+            color: #5d4037;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        /* --- 1. SANSKRIT TYPOGRAPHY INPUT --- */
+        .input-sanskrit {
+            border: 2px solid #e0e0e0;
+            border-left: 8px solid #8b0000;
+            border-radius: 0;
+            background-color: #fffaf0;
+            padding: 15px;
+            transition: all 0.3s ease;
+            font-style: italic;
+        }
+
+        .input-sanskrit:focus {
+            box-shadow: none;
+            border-color: #8b0000;
+            background-color: #fff;
+        }
+
+        /* --- 2. VASTU SHASTRA SELECT (Geometric) --- */
+        .select-vastu {
+            background-color: #fff;
+            border: 2px solid #5d4037;
+            border-radius: 0;
+            padding: 12px;
+            clip-path: polygon(0% 0%, 100% 0%, 100% 90%, 95% 100%, 0% 100%);
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235d4037' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1.2rem center;
+        }
+
+        /* --- 3. RANGOLI CHECKBOXES --- */
+        .check-rangoli {
+            width: 1.5em;
+            height: 1.5em;
+            border-radius: 50%;
+            border: 2px solid #e91e63;
+            cursor: pointer;
+        }
+
+        .check-rangoli:checked {
+            background-color: #e91e63;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 2L14.5 9H21L15.5 13L18 20L12 16L6 20L8.5 13L3 9H9.5L12 2Z'/%3E%3C/svg%3E");
+            border-color: #e91e63;
+            box-shadow: 0 0 8px rgba(233, 30, 99, 0.4);
+        }
+
+        /* --- 4. MEHANDI PATTERN RADIO --- */
+        .radio-mehandi {
+            width: 1.5em;
+            height: 1.5em;
+            border: 2px solid #2e7d32;
+            cursor: pointer;
+        }
+
+        .radio-mehandi:checked {
+            background-color: #2e7d32;
+            border-color: #2e7d32;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E");
+        }
+
+        /* --- 5. JEWELRY INLAY RANGE SLIDER --- */
+        .range-jewelry::-webkit-slider-runnable-track {
+            background: linear-gradient(to right, #ffd700, #b8860b);
+            height: 8px;
+            border-radius: 4px;
+            border: 1px solid #8b4513;
+        }
+
+        .range-jewelry::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 4px solid #b8860b;
+            box-shadow: 0 0 0 2px #ffd700;
+            margin-top: -9px;
+            cursor: pointer;
+        }
+
+        /* --- 6. SWITCH: TEMPLE BELL (Ghant) --- */
+        .switch-bell .form-check-input {
+            width: 3em;
+            height: 1.5em;
+            background-color: #d7ccc8;
+            border: 1px solid #8d6e63;
+        }
+
+        .switch-bell .form-check-input:checked {
+            background-color: #8d6e63;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='gold'%3E%3Cpath d='M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z'/%3E%3C/svg%3E");
+        }
+
+        /* --- 7. DATE PICKER: COPPER PLATE --- */
+        .date-copper {
+            border: 2px solid #b87333;
+            /* Copper color */
+            background: #fff5eb;
+            color: #5d4037;
+            padding: 12px;
+            border-radius: 0;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: inset 0 0 5px rgba(184, 115, 51, 0.2);
+        }
+
+        .form-group-custom {
+            margin-bottom: 35px;
+        }
+
+        .btn-heritage-submit {
+            background: linear-gradient(135deg, #8b0000 0%, #4a0000 100%);
+            color: #ffd700;
+            border: 2px solid #ffd700;
+            padding: 15px 50px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-radius: 0;
+            transition: all 0.3s;
+        }
+
+        .btn-heritage-submit:hover {
+            background: #ffd700;
+            color: #8b0000;
+            border-color: #8b0000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold" style="color: #8b0000;">Prarup (Framework) - Vol 2</h2>
+            <p class="text-muted">Form interface grounded in Sanskrit and Vastu traditions.</p>
+        </div>
+
+        <!-- Inputs & Text -->
+        <div class="section-header">Lekhanam (Writing)</div>
+        <div class="row">
+            <div class="col-md-6 form-group-custom">
+                <label class="form-label">Name of Individual (Sanskrit Script Flow)</label>
+                <input type="text" class="form-control input-sanskrit" placeholder="Enter Full Name...">
+            </div>
+            <div class="col-md-6 form-group-custom">
+                <label class="form-label">Copper Plate Date Entry</label>
+                <input type="date" class="form-control date-copper">
+            </div>
+        </div>
+
+        <!-- Vastu Selection -->
+        <div class="section-header">Vastu (Architecture)</div>
+        <div class="row">
+            <div class="col-md-12 form-group-custom">
+                <label class="form-label">Orientation & Placement (Directional Alignment)</label>
+                <select class="form-select select-vastu">
+                    <option selected disabled>Choose Directional Goal</option>
+                    <option>Ishanya (Northeast) - Water Element</option>
+                    <option>Agneya (Southeast) - Fire Element</option>
+                    <option>Nairutya (Southwest) - Earth Element</option>
+                    <option>Vayavya (Northwest) - Air Element</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Rangoli & Mehandi Choice -->
+        <div class="section-header">Kala (Artistry)</div>
+        <div class="row">
+            <div class="col-md-6 form-group-custom">
+                <label class="form-label d-block">Decorative Elements (Rangoli Selection)</label>
+                <div class="form-check mb-2">
+                    <input class="form-check-input check-rangoli" type="checkbox" id="checkR1" checked>
+                    <label class="form-check-label ps-2" for="checkR1">Lotus Pattern</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input check-rangoli" type="checkbox" id="checkR2">
+                    <label class="form-check-label ps-2" for="checkR2">Geometric Mandala</label>
+                </div>
+            </div>
+            <div class="col-md-6 form-group-custom">
+                <label class="form-label d-block">Motif Type (Mehandi Pattern)</label>
+                <div class="form-check mb-2">
+                    <input class="form-check-input radio-mehandi" type="radio" name="mehandiRadio" id="radioM1" checked>
+                    <label class="form-check-label ps-2" for="radioM1">Floral Arabesque</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input radio-mehandi" type="radio" name="mehandiRadio" id="radioM2">
+                    <label class="form-check-label ps-2" for="radioM2">Peacock Motif</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sliders & Switches -->
+        <div class="section-header">Abharana (Ornamentation)</div>
+        <div class="row">
+            <div class="col-md-6 form-group-custom">
+                <label class="form-label">Jewelry Clarity (Gold Inlay Slider)</label>
+                <input type="range" class="range-jewelry w-100" id="jewelryRange">
+                <div class="d-flex justify-content-between small mt-1">
+                    <span style="color: #b8860b;">Kundan</span>
+                    <span style="color: #b8860b;">Polki</span>
+                </div>
+            </div>
+            <div class="col-md-6 form-group-custom">
+                <label class="form-label d-block">Notifications (Ghant Switch)</label>
+                <div class="form-check form-switch switch-bell mt-2">
+                    <input class="form-check-input" type="checkbox" id="bellSwitch" checked>
+                    <label class="form-check-label ps-2" for="bellSwitch">Enable Temple Bell Chimes</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5 text-center">
+            <button class="btn btn-heritage-submit">
+                STHAPANA (ESTABLISH RECORD)
+            </button>
+        </div>
+    </div>
+
+</body>
+
+</html>

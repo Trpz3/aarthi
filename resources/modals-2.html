@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expanded Indian Heritage Modals</title>
+    <!-- Bootstrap CSS for Modal functionality -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 50px 0;
+            color: #333;
+        }
+
+        .header-section {
+            margin-bottom: 50px;
+        }
+
+        .demo-btn-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        /* --- 1. Mysore Royal Miniature Theme --- */
+        .modal-mysore .modal-content {
+            background-color: #fffdf2;
+            border: 12px solid #2e7d32;
+            /* Deep Islamic Green */
+            border-image: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c) 1;
+            border-radius: 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-mysore .modal-header {
+            border-bottom: 2px solid #bf953f;
+            background: #fffdf2;
+        }
+
+        .modal-mysore .modal-title {
+            font-family: 'Times New Roman', serif;
+            color: #1b5e20;
+            font-weight: bold;
+            text-align: center;
+            width: 100%;
+        }
+
+        .modal-mysore .modal-body {
+            color: #5d4037;
+            font-style: italic;
+        }
+
+        /* --- 2. Truck Art (Horn OK Please) --- */
+        .modal-truck .modal-content {
+            background-color: #000;
+            border: 6px solid #ffeb3b;
+            color: #ffeb3b;
+            border-radius: 10px;
+            box-shadow: 0 0 20px #e91e63;
+        }
+
+        .modal-truck .modal-header {
+            border-bottom: 4px solid #e91e63;
+            background: repeating-linear-gradient(45deg, #ffeb3b, #ffeb3b 10px, #000 10px, #000 20px);
+        }
+
+        .modal-truck .modal-title {
+            color: #ffffff;
+            font-weight: 900;
+            text-shadow: 2px 2px #e91e63, -2px -2px #03a9f4;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .modal-truck .modal-body {
+            background: radial-gradient(circle, #212121 0%, #000000 100%);
+            padding: 30px;
+            text-align: center;
+            font-family: 'Impact', sans-serif;
+        }
+
+        .modal-truck .btn-warning {
+            border-radius: 0;
+            font-weight: bold;
+            border: 2px solid #ffeb3b;
+        }
+
+        /* --- 3. Bamboo/Cane Handicraft --- */
+        .modal-bamboo .modal-content {
+            background-color: #e0c097;
+            background-image:
+                repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(139, 69, 19, 0.1) 40px, rgba(139, 69, 19, 0.1) 42px),
+                repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(139, 69, 19, 0.1) 40px, rgba(139, 69, 19, 0.1) 42px);
+            border: 10px solid #8b4513;
+            border-radius: 30px;
+            box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-bamboo .modal-header {
+            border-bottom: 2px solid #8b4513;
+        }
+
+        .modal-bamboo .modal-title {
+            color: #3e2723;
+            font-weight: bold;
+        }
+
+        .modal-bamboo .modal-body {
+            color: #2e1a0e;
+        }
+
+        /* --- 4. Bollywood Retro (70s/80s) --- */
+        .modal-bollywood .modal-content {
+            background-color: #e91e63;
+            border: 8px double #ffffff;
+            border-radius: 0;
+        }
+
+        .modal-bollywood .modal-header {
+            background: #ffffff;
+            color: #e91e63;
+            border-radius: 0;
+        }
+
+        .modal-bollywood .modal-title {
+            font-weight: 900;
+            font-style: italic;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        .modal-bollywood .modal-body {
+            color: #ffffff;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.2rem;
+            text-shadow: 2px 2px 0px #3f51b5;
+        }
+
+        .modal-bollywood .btn-light {
+            color: #e91e63;
+            font-weight: bold;
+            border-radius: 50px;
+            padding: 10px 30px;
+        }
+
+        /* Demo Page Buttons */
+        .btn-theme {
+            min-width: 220px;
+            padding: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-mysore {
+            background: #1b5e20;
+            color: #fcf6ba;
+            border: 2px solid #bf953f;
+        }
+
+        .btn-truck {
+            background: #ffeb3b;
+            color: #000;
+            border: 2px solid #e91e63;
+        }
+
+        .btn-bamboo {
+            background: #8b4513;
+            color: #fff;
+            border: 2px solid #e0c097;
+        }
+
+        .btn-bollywood {
+            background: #e91e63;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container text-center">
+        <div class="header-section">
+            <h1 class="display-4 fw-bold">More Heritage Modal Themes</h1>
+            <p class="lead">Artistic popups inspired by diverse Indian sub-cultures.</p>
+        </div>
+
+        <div class="demo-btn-container">
+            <button class="btn btn-theme btn-mysore" data-bs-toggle="modal" data-bs-target="#mysoreModal">
+                Mysore Royal Miniature
+            </button>
+            <button class="btn btn-theme btn-truck" data-bs-toggle="modal" data-bs-target="#truckModal">
+                Truck Art (Horn OK)
+            </button>
+            <button class="btn btn-theme btn-bamboo" data-bs-toggle="modal" data-bs-target="#bambooModal">
+                Bamboo Handicraft
+            </button>
+            <button class="btn btn-theme btn-bollywood" data-bs-toggle="modal" data-bs-target="#bollywoodModal">
+                Bollywood Retro
+            </button>
+        </div>
+    </div>
+
+    <!-- 1. Mysore Royal Miniature Modal -->
+    <div class="modal fade modal-mysore" id="mysoreModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Royal Decree of the Darbar</h5>
+                </div>
+                <div class="modal-body text-center">
+                    <p>Welcome to the imperial court. This design is inspired by the intricate gold leafing and deep
+                        greens of Mysore Royal-era manuscripts.</p>
+                    <div style="font-size: 2rem; color: #bf953f;">🪷</div>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Salam</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Truck Art Modal -->
+    <div class="modal fade modal-truck" id="truckModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">HORN OK PLEASE!</h5>
+                </div>
+                <div class="modal-body">
+                    <p>BURI NAZAR WAALE TERA MOOH KAALA</p>
+                    <p class="small">Loud colors, vibrant kitsch, and the spirit of the Indian highways.</p>
+                    <div style="font-size: 3rem;">🚚 💨</div>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button type="button" class="btn btn-warning" data-bs-dismiss="modal">CHALO!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Bamboo Handicraft Modal -->
+    <div class="modal fade modal-bamboo" id="bambooModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Organic Craft</h5>
+                </div>
+                <div class="modal-body text-center">
+                    <p>Inspired by the hand-woven baskets and cane furniture of North East India. The cross-hatch
+                        pattern mimics natural fibers.</p>
+                    <div style="font-size: 2rem;">🎋</div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Bollywood Retro Modal -->
+    <div class="modal fade modal-bollywood" id="bollywoodModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">SUPERHIT!</h5>
+                </div>
+                <div class="modal-body">
+                    <p>DHISHKOOM!</p>
+                    <p>Experience the glitz and glamour of the 80s silver screen. High saturation and bold typography.
+                    </p>
+                    <div style="font-size: 3rem;">📽️ 🌟</div>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">TAALIYAN!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

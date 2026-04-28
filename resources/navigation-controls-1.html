@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panchanga Navigation Suite</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4efdf;
+            font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+            margin: 0;
+            padding: 0;
+            color: #3e2723;
+        }
+
+        /* --- 1. NAVBAR: The Temple Toran --- */
+        .navbar-panchanga {
+            background-color: #8b0000;
+            border-bottom: 5px solid #ffd700;
+            padding: 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar-panchanga .navbar-brand {
+            color: #ffd700;
+            font-weight: 900;
+            letter-spacing: 2px;
+            padding: 15px 25px;
+            border-right: 1px solid rgba(255, 215, 0, 0.3);
+            text-transform: uppercase;
+        }
+
+        .navbar-panchanga .nav-link {
+            color: #ffecb3 !important;
+            padding: 20px 25px !important;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .navbar-panchanga .nav-link:hover {
+            background-color: rgba(0, 0, 0, 0.1);
+            border-bottom: 3px solid #ffd700;
+        }
+
+        /* --- 2. SIDEBAR: The Sacred Scroll Drawer --- */
+        .drawer-trigger {
+            position: fixed;
+            top: 50%;
+            left: 0;
+            background: #b87333;
+            color: white;
+            padding: 15px 5px;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            cursor: pointer;
+            border-radius: 0 8px 8px 0;
+            z-index: 1050;
+            font-weight: bold;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .offcanvas-heritage {
+            background-color: #e8d5b5;
+            border-right: 15px solid #5d4037;
+            background-image: radial-gradient(#d7ccc8 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .offcanvas-heritage .nav-link {
+            color: #3e2723;
+            font-weight: bold;
+            border-bottom: 1px solid #d7ccc8;
+            padding: 15px;
+        }
+
+        .offcanvas-heritage .nav-link:hover {
+            background: #d7ccc8;
+        }
+
+        /* --- 3. BREADCRUMBS: Vamshavali (Lineage) --- */
+        .breadcrumb-heritage {
+            background: #fff8e1;
+            padding: 10px 20px;
+            border: 1px solid #d4af37;
+            display: inline-flex;
+            border-radius: 0;
+            margin: 30px 0;
+        }
+
+        .breadcrumb-item+.breadcrumb-item::before {
+            content: "➔";
+            color: #8b0000;
+        }
+
+        .breadcrumb-item a {
+            color: #8b0000;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* --- 4. TABS: Pothi (Stacked Manuscript) --- */
+        .nav-pothi {
+            border-bottom: none;
+            gap: 5px;
+        }
+
+        .nav-pothi .nav-link {
+            background-color: #d7ccc8;
+            color: #5d4037;
+            border: 2px solid #5d4037;
+            border-bottom: none;
+            border-radius: 10px 10px 0 0;
+            padding: 10px 30px;
+            font-weight: bold;
+            margin-bottom: -2px;
+        }
+
+        .nav-pothi .nav-link.active {
+            background-color: #fff8e1;
+            color: #8b0000;
+            border-color: #8b0000;
+            z-index: 2;
+        }
+
+        .tab-content-pothi {
+            background: #fff8e1;
+            border: 2px solid #8b0000;
+            padding: 30px;
+            box-shadow: 5px 5px 0 rgba(139, 0, 0, 0.1);
+        }
+
+        /* --- 5. PAGINATION: Tithi Counters --- */
+        .pagination-tithi .page-link {
+            background-color: #fff;
+            border: 2px solid #b87333;
+            color: #b87333;
+            margin: 0 5px;
+            font-weight: bold;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50% !important;
+        }
+
+        .pagination-tithi .page-item.active .page-link {
+            background-color: #b87333;
+            border-color: #5d4037;
+            color: white;
+            box-shadow: 0 0 10px rgba(184, 115, 51, 0.5);
+        }
+
+        .container-main {
+            padding: 40px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .section-label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #8b4513;
+            margin-bottom: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-panchanga">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">पञ्चाङ्ग (PANCHANG)</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#">MUHURTA</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">VARA</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">NAKSHATRA</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">YOGA</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar Trigger -->
+    <div class="drawer-trigger" data-bs-toggle="offcanvas" data-bs-target="#heritageSidebar">
+        OPEN SCROLL (ग्रन्थ)
+    </div>
+
+    <!-- Offcanvas Sidebar -->
+    <div class="offcanvas offcanvas-start offcanvas-heritage" tabindex="-1" id="heritageSidebar">
+        <div class="offcanvas-header border-bottom border-dark">
+            <h5 class="offcanvas-title fw-bold">SCROLL NAVIGATION</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body p-0">
+            <nav class="nav flex-column">
+                <a class="nav-link" href="#">Introduction to Vedas</a>
+                <a class="nav-link" href="#">Astronomy of Rishis</a>
+                <a class="nav-link" href="#">Mathematical Treatises</a>
+                <a class="nav-link" href="#">Ayurvedic Lexicon</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container-main">
+
+        <!-- Breadcrumbs -->
+        <div class="mb-5">
+            <span class="section-label">Vamshavali (Breadcrumbs)</span>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb breadcrumb-heritage">
+                    <li class="breadcrumb-item"><a href="#">Library</a></li>
+                    <li class="breadcrumb-item"><a href="#">Sanskrit Texts</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Rigveda Samhita</li>
+                </ol>
+            </nav>
+        </div>
+
+        <!-- Tabs -->
+        <div class="mb-5">
+            <span class="section-label">Pothi Layout (Tabs)</span>
+            <ul class="nav nav-tabs nav-pothi" id="pothiTabs" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active" id="tab1" data-bs-toggle="tab" data-bs-target="#content1">SHLOKA
+                        01</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="tab2" data-bs-toggle="tab" data-bs-target="#content2">BHASHYA</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="tab3" data-bs-toggle="tab"
+                        data-bs-target="#content3">VYAKARANA</button>
+                </li>
+            </ul>
+            <div class="tab-content tab-content-pothi">
+                <div class="tab-pane fade show active" id="content1">
+                    <p class="lead italic">"अग्निमीळे पुरोहितं यज्ञस्य देवमृत्विजम् । होतारं रत्नधातमम् ॥"</p>
+                    <p>I Magnify Agni, the Lord of Prayer, the Guest, the Priest, the Lord of Treasures.</p>
+                </div>
+                <div class="tab-pane fade" id="content2">
+                    <p>Commentary by Sayanacharya: This verse establishes the primacy of Fire in the Vedic ritualistic
+                        tradition...</p>
+                </div>
+                <div class="tab-pane fade" id="content3">
+                    <p>Grammatical Analysis: Root 'Agni', Dative case. Verbal root 'Id' with the prefix 'sam' implies
+                        magnification.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="mb-5 text-center">
+            <span class="section-label">Tithi Counters (Pagination)</span>
+            <nav aria-label="Page navigation">
+                <ul class="pagination pagination-tithi justify-content-center mt-3">
+                    <li class="page-item"><a class="page-link" href="#">«</a></li>
+                    <li class="page-item active"><a class="page-link" href="#">१</a></li>
+                    <li class="page-item"><a class="page-link" href="#">२</a></li>
+                    <li class="page-item"><a class="page-link" href="#">३</a></li>
+                    <li class="page-item"><a class="page-link" href="#">४</a></li>
+                    <li class="page-item"><a class="page-link" href="#">५</a></li>
+                    <li class="page-item"><a class="page-link" href="#">»</a></li>
+                </ul>
+            </nav>
+        </div>
+
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

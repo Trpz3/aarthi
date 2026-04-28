@@ -1,0 +1,232 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  background-image: var(--texture-paper);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  margin-bottom: var(--spacing-4);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* Heritage Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+  border-left: 1px solid var(--color-sandstone);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-sandstone);
+  border: 2px solid var(--color-background);
+  border-radius: var(--border-radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-terracotta);
+}
+
+/* Layout Utilities */
+.container-heritage {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-12);
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 1024px) {
+  .container-heritage {}
+}
+
+/* --- SYSTEMIC TEXTURE INJECTION --- */
+.texture-rich {
+  position: relative;
+}
+
+.texture-rich::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    /* url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"), */
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05), transparent);
+  opacity: 0.15;
+  mix-blend-mode: overlay;
+  z-index: 10;
+}
+
+/* Grainy Paper Injection */
+.texture-paper-overlay {
+  background-image: var(--texture-paper);
+  background-blend-mode: multiply;
+}
+
+/* --- DHWANI (SOUND) TRIGGER CLASSES --- */
+/* These classes are markers for JS AudioContext listeners */
+.sound-bell:active,
+.sound-bell.trigger {
+  /* Markers */
+}
+
+.sound-pluck:active,
+.sound-pluck.trigger {
+  /* Markers */
+}
+
+.sound-rustle:active,
+.sound-rustle.trigger {
+  /* Markers */
+}
+
+.sound-chime:active,
+.sound-chime.trigger {
+  /* Markers */
+}
+
+/* Haptic-inspired interactive markers */
+
+/* --- GHARANA SYSTEM (Style Sub-sets) --- */
+.gharana-dravida {
+  --border-radius-lg: 0px;
+  /* Pyramidal/Stone Rigidity */
+  --border-radius-xl: 0px;
+  --color-primary: var(--color-shila-charcoal);
+  --color-accent: var(--color-temple-gold);
+  font-family: var(--font-heading);
+  background-image: linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.gharana-rajputana {
+  --color-primary: var(--color-jaipur-pink);
+  --color-accent: var(--color-pure-gold);
+  --border-radius-lg: 20px;
+  /* Ornate curves */
+  --border-radius-xl: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h20L10 10z' fill='%23fef7f7' fill-opacity='0.4'/%3E%3C/svg%3E");
+}
+
+.gharana-magadha {
+  --color-primary: var(--color-harappan-brick);
+  --color-background: #fdf6e3;
+  --spacing-8: 40px;
+  /* More spacious */
+  --font-family: serif;
+  opacity: 0.95;
+}
+
+/* --- TAMAS (THE NIGHT MUSEUM) --- */
+/* Inspired by gallery lighting under moonlight */
+[data-theme="tamas"],
+.mode-tamas {
+  background-color: var(--color-background) !important;
+  background-image: radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.05) 0%, transparent 70%) !important;
+}
+
+[data-theme="tamas"] body,
+.mode-tamas body {
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+
+/* --- PRĀNA (ANIMATIONS) --- */
+.dhariya-transition {
+  animation: dhariyaSlide 2.2s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity, filter;
+}
+
+@keyframes dhariyaSlide {
+  0% {
+    transform: translateY(50px);
+    opacity: 0;
+    filter: blur(15px);
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* Diya Pulse for focus states - Mimicking a flickering flame */
+.diya-pulse:focus-within,
+.diya-pulse:focus,
+.diya-pulse:hover {
+  outline: none;
+  box-shadow:
+    0 0 20px rgba(255, 126, 95, 0.5),
+    0 0 40px rgba(255, 193, 7, 0.2);
+  animation: diyaFlicker 3s infinite alternate ease-in-out;
+}
+
+@keyframes diyaFlicker {
+
+  0%,
+  100% {
+    box-shadow: 0 0 15px rgba(255, 126, 95, 0.4), 0 0 30px rgba(255, 193, 7, 0.1);
+    transform: scale(1);
+  }
+
+  33% {
+    box-shadow: 0 0 25px rgba(255, 126, 95, 0.6), 0 0 50px rgba(255, 193, 7, 0.3);
+    transform: scale(1.005);
+  }
+
+  66% {
+    box-shadow: 0 0 20px rgba(255, 126, 95, 0.5), 0 0 40px rgba(255, 193, 7, 0.2);
+    transform: scale(0.998);
+  }
+}
+
+.diya-pulse {
+  will-change: box-shadow, transform;
+}

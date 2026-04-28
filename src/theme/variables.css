@@ -1,0 +1,142 @@
+:root {
+  /* THE INDIAN COLOR INDEX - INDIC DESIGN STANDARDS */
+
+  /* State & Identity */
+  --color-kesari-saffron: #FF9933;
+  --color-chaitanya-white: #FFFFFF;
+  --color-bharat-green: #138808;
+  --color-dharma-navy: #000080;
+  --color-temple-gold: #D4AF37;
+  --color-kumkum-red: #B71C1C;
+
+  /* Earth, Stone & Paper Architecture */
+  --color-sandstone: #E0D5C1;
+  --color-terracotta: #E2725B;
+  --color-shila-charcoal: #1C1C1C;
+  --color-parchment: #F4EBD0;
+  --color-bone-white: #F9F7F2;
+  --color-zari-gold: #C5A059;
+  --color-temple-smoke: #4A4A4A;
+  --color-harappan-brick: #8D4024;
+  --color-fullers-earth: #E1C699;
+  --color-sky-over-thar: #87CEEB;
+
+  /* Textiles & Pigments */
+  --color-jaipur-pink: #EF817D;
+  --color-jamuni-purple: #4B0082;
+  --color-rani-pink: #E91E63;
+  --color-turmeric-yellow: #FFC107;
+  --color-indigo-blue: #1A237E;
+  --color-parrot-green: #8BC34A;
+  --color-sindoor-orange: #FF4500;
+  --color-velvet-maroon: #800000;
+  --color-coral-reef: #FF7F50;
+
+  /* Vana (Forest) */
+  --color-flame-forest: #FF5722;
+  --color-neem-leaf: #2E7D32;
+  --color-peacock-teal: #008080;
+  --color-padma-pink: #F06292;
+  --color-basil-green: #4CAF50;
+  --color-aegle-green: #7CB342;
+
+  /* Dhaatu (Metallurgy) */
+  --color-tamra-copper: #B87333;
+  --color-bronze-age: #CD7F32;
+  --color-wootz-iron: #434343;
+  --color-rajat-silver: #C0C0C0;
+  --color-peetal-brass: #D1B26F;
+  --color-pure-gold: #FFD700;
+
+  /* Pothi (Manuscript) */
+  --color-ink-black: #000000;
+  --color-scribe-blue: #0D47A1;
+  --color-palm-leaf: #F5F5DC;
+  --color-handmade-paper: #FAF9F6;
+  --color-birch-bark: #F7E7CE;
+
+  /* Functional Theme Mapping (Indic Luxury) */
+  --color-primary: var(--color-indigo-blue);
+  --color-primary-hover: var(--color-dharma-navy);
+  --color-secondary: var(--color-velvet-maroon);
+  --color-highlight: var(--color-pure-gold);
+  
+  --color-surface: var(--color-chaitanya-white);
+  --color-surface-raised: var(--color-chaitanya-white);
+  --color-surface-textured: var(--color-bone-white);
+  --color-background: #FDF9F3;
+  --color-topbar-bg: rgba(255, 255, 255, 0.82);
+  --color-sidebar-bg: var(--color-bone-white);
+  
+  --color-text: #1A1A1A;
+  --color-text-muted: #616161;
+  --color-text-on-primary: var(--color-chaitanya-white);
+  --color-border: #DED6C4;
+  --color-border-muted: #EBE4D5;
+
+  /* Luxury Texture Overlay - Optimized for performance */
+  /* --texture-paper: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E"); */
+
+  /* Typography */
+  --font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Tenor Sans', serif;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+
+  /* Spacing */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+
+  /* Border */
+  --border-radius-sm: 0.25rem;
+  --border-radius-md: 0.375rem;
+  --border-radius-lg: 0.5rem;
+  --border-radius-full: 9999px;
+  --border-width: 1px;
+
+  /* Elevation Shadows (Luxury Depth) */
+  --color-shadow: rgba(0, 0, 0, 0.05);
+  --color-shadow-highlight: rgba(255, 255, 255, 0.8);
+  --shadow-sm: 0 2px 4px var(--color-shadow);
+  --shadow-md: 0 10px 25px -10px var(--color-shadow), 0 4px 6px -4px var(--color-shadow);
+  --shadow-lg: 0 25px 40px -15px var(--color-shadow), 0 10px 15px -10px var(--color-shadow);
+  --shadow-xl: 0 35px 60px -15px var(--color-shadow);
+  --shadow-inner: inset 0 2px 4px 0 var(--color-shadow);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+}
+
+/* --- TAMAS (THE NIGHT MUSEUM) TOKEN OVERRIDES --- */
+[data-theme="tamas"] {
+  --color-primary: var(--color-pure-gold);
+  --color-secondary: var(--color-kesari-saffron);
+  --color-highlight: var(--color-pure-gold);
+
+  --color-surface: #141a21;
+  --color-surface-raised: #1c252e;
+  --color-surface-textured: #0d1218;
+  --color-background: #0a0e14;
+  --color-topbar-bg: rgba(10, 14, 20, 0.85);
+  --color-sidebar-bg: #070a0f;
+
+  --color-text: #c9d1d9;
+  --color-text-muted: #8b949e;
+  --color-text-on-primary: #0a0e14;
+  --color-border: #30363d;
+  --color-border-muted: #21262d;
+
+  --color-shadow: rgba(0, 0, 0, 0.6);
+  --color-shadow-highlight: rgba(255, 255, 255, 0.03);
+
+  /* --texture-paper: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E"); */
+}

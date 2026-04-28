@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vāstu Darśana | Aarthi UI Design System</title>
+    <link rel="stylesheet" href="/src/theme/index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; background: var(--color-background); font-family: 'Outfit', sans-serif; }
+        #app { min-height: 100vh; }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div id="aarthi-modal-overlay" class="aarthi-modal-overlay" onclick="if(event.target === this) closeModal()">
+        <div id="aarthi-modal-container" class="aarthi-modal-container"></div>
+    </div>
+
+    <div id="app"></div>
+
+    <script type="module">
+        import { renderDarshanam } from '../src/pages/darshanam.js';
+        
+        const app = document.getElementById('app');
+        app.appendChild(renderDarshanam());
+
+        // Global closeModal for standalone
+        window.closeModal = () => {
+            const overlay = document.getElementById('aarthi-modal-overlay');
+            if (overlay) {
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        };
+    </script>
+</body>
+</html>

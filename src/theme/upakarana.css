@@ -1,0 +1,218 @@
+/* =========================================
+   UPAKARAṆA (ACCESSORIES & TOKENS)
+   ========================================= */
+
+/* --- 1. AVATARS (NARTAKA SERIES) --- */
+.avatar-heritage {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: white;
+  position: relative;
+  box-shadow: var(--shadow-md);
+  flex-shrink: 0;
+}
+
+/* Kathakali */
+.avatar-kathakali {
+  background: var(--color-parrot-green);
+  border: 4px solid var(--color-kumkum-red);
+  box-shadow: 0 0 0 4px white, 0 0 0 6px var(--color-shila-charcoal);
+}
+
+/* Pagri */
+.avatar-pagri {
+  background: var(--color-kesari-saffron);
+  border-radius: 50% 50% 5% 5%;
+  border-top: 8px solid var(--color-pure-gold);
+}
+
+/* Kundan */
+.avatar-kundan {
+  background: white;
+  color: var(--color-pure-gold);
+  border: 4px solid var(--color-pure-gold);
+  box-shadow: inset 0 0 10px rgba(212, 175, 55, 0.5), var(--shadow-sm);
+}
+
+/* Tiranga */
+.avatar-tiranga {
+  background: var(--color-kesari-saffron);
+  border-bottom: 8px solid var(--color-bharat-green);
+  color: white;
+}
+
+/* --- 2. BADGES (LANCHANA SERIES) --- */
+.badge-heritage {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  font-weight: 800;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+/* Bronze / Tamra */
+.badge-tamra {
+  background-color: #cd7f32;
+  color: #fff;
+  border: 1px solid #8b4513;
+  box-shadow: 2px 2px 0px var(--color-shila-charcoal);
+}
+
+/* Haldi */
+.badge-haldi {
+  background-color: var(--color-turmeric-yellow);
+  color: var(--color-shila-charcoal);
+  border-left: 6px solid var(--color-kesari-saffron);
+}
+
+/* Indigo Print */
+.badge-indigo {
+  background-color: var(--color-indigo-blue);
+  color: #fff;
+  border: 1.5px dashed white;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+/* Zari Silk */
+.badge-zari {
+  background: var(--color-jamuni-purple);
+  color: var(--color-pure-gold);
+  border: 1px solid var(--color-pure-gold);
+  position: relative;
+}
+.badge-zari::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+}
+
+/* --- 3. CHIPS / TAGS (MUDRIHA SERIES) --- */
+.chip-heritage {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 18px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: white;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Paan Leaf */
+.chip-paan {
+  background: var(--color-neem-leaf);
+  border: 2px solid var(--color-basil-green);
+  border-radius: 50px 5px 50px 5px;
+}
+.chip-paan:hover {
+  background: var(--color-kumkum-red);
+  transform: rotate(-2deg);
+}
+
+/* Saffron Grade */
+.chip-saffron {
+  background: var(--color-kesari-saffron);
+  border-bottom: 4px solid var(--color-bharat-green);
+}
+
+/* Jutti (Leather) */
+.chip-jutti {
+  background: var(--color-harappan-brick);
+  border-radius: 0 50px 0 50px;
+  border: 1px solid var(--color-shila-charcoal);
+}
+
+/* Gulaab (Rose) */
+.chip-gulaab {
+  background: #fce4ec;
+  color: var(--color-rani-pink);
+  border: 1.5px solid var(--color-rani-pink);
+}
+
+/* Clay Pot */
+.chip-clay {
+  background: var(--color-sandstone);
+  color: var(--color-shila-charcoal);
+  border: 2px dotted var(--color-harappan-brick);
+}
+
+/* --- 4. MANDALA (INTERACTION GRIDS) --- */
+.mandala-grid {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 400px;
+  height: 400px;
+  margin: 0 auto;
+}
+
+.mandala-center {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--color-kumkum-red);
+  color: var(--color-pure-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  box-shadow: 0 0 30px rgba(183, 28, 28, 0.4);
+  z-index: 2;
+  border: 4px double var(--color-pure-gold);
+}
+
+.radial-menu-item {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 2px solid var(--color-shila-charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  z-index: 1;
+}
+
+.radial-menu-item:hover {
+  transform: scale(1.2);
+  background: var(--color-terracotta);
+  color: white;
+  border-color: var(--color-pure-gold);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+/* Positioning logic via variables or nth-child */
+.radial-menu-item:nth-child(2) { transform: translate(0, -140px); }
+.radial-menu-item:nth-child(3) { transform: translate(120px, -70px); }
+.radial-menu-item:nth-child(4) { transform: translate(120px, 70px); }
+.radial-menu-item:nth-child(5) { transform: translate(0, 140px); }
+.radial-menu-item:nth-child(6) { transform: translate(-120px, 70px); }
+.radial-menu-item:nth-child(7) { transform: translate(-120px, -70px); }
+
+.mandala-grid::before {
+  content: '';
+  position: absolute;
+  inset: 50px;
+  border: 1px dashed var(--color-border);
+  border-radius: 50%;
+  animation: spin 60s linear infinite;
+}
+

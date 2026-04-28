@@ -1,0 +1,322 @@
+/* Base Card Setup */
+.card-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* =========================================
+   INNOVATIVE HERITAGE DESIGNS
+   ========================================= */
+
+/* 1. JALI (ARCHITECTURAL LATTICE) */
+.card-jali {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-jali::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 10px 10px, transparent 0, transparent 8px, var(--color-border) 8px, var(--color-border) 10px, transparent 10px),
+    radial-gradient(circle at 30px 30px, transparent 0, transparent 8px, var(--color-border) 8px, var(--color-border) 10px, transparent 10px);
+  background-size: 40px 40px;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.card-jali-content {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: var(--spacing-6);
+  height: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* 2. KASAVU (MOHINIYATTAM GRACE) */
+.card-kasavu {
+  background: #fdfaf0;
+  /* Off-white / Cream */
+  color: #3e2723;
+  border: 1px solid #d4af37;
+  border-right: 8px solid #d4af37;
+  /* The "Zari" edge */
+  border-radius: 60px 10px 60px 10px;
+  /* Asymmetrical fluid curves */
+  padding: var(--spacing-8);
+  box-shadow: 15px 15px 35px rgba(212, 175, 55, 0.1);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-kasavu:hover {
+  transform: rotate(1deg) translateY(-5px);
+  box-shadow: 20px 20px 45px rgba(212, 175, 55, 0.15);
+}
+
+/* 3. BAOLI (STEP-WELL DEPTH) */
+.card-baoli {
+  background: var(--color-sandstone);
+  border: 1px solid var(--color-shila-charcoal);
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  box-shadow:
+    inset 0 0 0 10px var(--color-surface),
+    inset 0 0 0 11px var(--color-shila-charcoal),
+    inset 0 0 0 20px var(--color-sandstone),
+    inset 0 0 0 21px var(--color-shila-charcoal);
+}
+
+.card-baoli-inner {
+  padding: var(--spacing-8) var(--spacing-8);
+  margin: 25px;
+  /* Offset to sit inside the step layers */
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  min-height: 200px;
+}
+
+/* 4. KIREETA (YAKSHAGANA CROWN) */
+.card-kireeta {
+  background: var(--color-surface);
+  border: 2px solid var(--color-shila-charcoal);
+  border-radius: 4px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.kireeta-header {
+  background: var(--color-kumkum-red);
+  color: var(--color-pure-gold);
+  height: 80px;
+  clip-path: polygon(0 40%, 25% 0, 50% 40%, 75% 0, 100% 40%, 100% 100%, 0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.kireeta-body {
+  padding: var(--spacing-6);
+  border-top: 4px solid var(--color-turmeric-yellow);
+  flex-grow: 1;
+}
+
+/* 5. TANJORE (GILDED FRAME) */
+.card-tanjore {
+  background: var(--color-surface);
+  padding: 15px;
+  border: 4px solid var(--color-pure-gold);
+  box-shadow:
+    0 0 0 2px var(--color-shila-charcoal),
+    10px 10px 30px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.card-tanjore::before,
+.card-tanjore::after {
+  content: '✦';
+  position: absolute;
+  color: var(--color-kumkum-red);
+  font-size: 1.2rem;
+  text-shadow: 2px 2px 0 var(--color-pure-gold);
+}
+
+.card-tanjore::before {
+  top: 5px;
+  left: 5px;
+}
+
+.card-tanjore::after {
+  bottom: 5px;
+  right: 5px;
+}
+
+.tanjore-inner {
+  border: 1px solid var(--color-pure-gold);
+  padding: var(--spacing-6);
+  height: 100%;
+  background: radial-gradient(circle at center, #fff 0%, #fffbf0 100%);
+}
+
+/* 6. MADHUBANI (MITHILA FOLK) */
+.card-madhubani {
+  background: var(--color-surface);
+  border: 10px solid var(--color-shila-charcoal);
+  border-image: repeating-linear-gradient(45deg,
+      var(--color-shila-charcoal), var(--color-shila-charcoal) 5px,
+      var(--color-chaitanya-white) 5px, var(--color-chaitanya-white) 10px) 10;
+  border-radius: 0;
+  transition: transform 0.3s;
+  padding: var(--spacing-6);
+}
+
+.card-madhubani:hover {
+  transform: translateY(-5px);
+}
+
+.madhubani-header {
+  background: var(--color-rani-pink);
+  color: white;
+  padding: var(--spacing-2) var(--spacing-4);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  text-transform: uppercase;
+  margin: calc(var(--spacing-6) * -1) calc(var(--spacing-6) * -1) var(--spacing-6);
+}
+
+/* 7. RAJPUTANA (FORT ARCH) */
+.card-rajput {
+  background: var(--color-surface);
+  border-top: 15px solid var(--color-kesari-saffron);
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 10px 25px rgba(255, 153, 51, 0.1);
+  position: relative;
+  padding: var(--spacing-8) var(--spacing-6) var(--spacing-6);
+  margin-top: 15px;
+}
+
+.card-rajput::before {
+  content: "⬥";
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--color-kesari-saffron);
+  font-size: 2.5rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================
+   SPECIALIZED VIGRAHA & VĀSTU
+   ========================================= */
+
+/* 8. Artifact Flip Card (Interactive Discovery) */
+.card-artifact-flip {
+  background-color: transparent;
+  width: 100%;
+  height: 400px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.card-artifact-flip:hover .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front,
+.flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.flip-front {
+  background-color: var(--color-surface);
+  color: black;
+}
+
+.flip-back {
+  background-color: var(--color-sandstone);
+  color: var(--color-shila-charcoal);
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--spacing-8);
+  border: 4px solid var(--color-shila-charcoal);
+}
+
+/* 9. Glass Shila (Semi-Transparent Stone) */
+.card-glass-shila {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--border-radius-xl);
+  padding: var(--spacing-8);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-glass-shila::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E"); */
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+/* 10. Vigraha Jharokha (Ornate Image Window) */
+.vigraha-jharokha {
+  position: relative;
+  padding: 40px;
+  background: var(--color-surface);
+  border: 2px solid var(--color-shila-charcoal);
+  display: inline-block;
+}
+
+.jharokha-frame {
+  position: relative;
+  width: 100%;
+  height: auto;
+  clip-path: polygon(0% 15%, 50% 0%, 100% 15%, 100% 100%, 0% 100%);
+  border: 8px solid var(--color-terracotta);
+  overflow: hidden;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.vigraha-jharokha::after {
+  content: '';
+  position: absolute;
+  bottom: 10px;
+  left: 20%;
+  right: 20%;
+  height: 20px;
+  background: var(--color-shila-charcoal);
+  clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+  opacity: 0.8;
+}
+
+/* 11. Lithic Caption (Engraved Text) */
+.lithic-caption {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: rgba(60, 60, 60, 0.8);
+  text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.5), -1px -1px 0px rgba(0, 0, 0, 0.3);
+  font-weight: 800;
+  padding: var(--spacing-4);
+  background: rgba(0, 0, 0, 0.03);
+  border-left: 4px solid var(--color-shila-charcoal);
+  margin-top: var(--spacing-4);
+}

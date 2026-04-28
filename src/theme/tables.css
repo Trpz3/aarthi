@@ -1,0 +1,426 @@
+/* Base Table Settings */
+.table {
+  width: 100%;
+  margin-bottom: var(--spacing-4);
+  color: var(--color-text);
+  vertical-align: top;
+  border-collapse: collapse;
+}
+.table th,
+.table td {
+  padding: var(--spacing-3);
+  text-align: left;
+}
+
+/* =========================================
+   HERITAGE TABLE MODIFIER CLASSES
+   ========================================= */
+
+/* 1. Temple Architecture (Stepped/Gopuram) */
+.table-temple {
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+.table-temple thead th {
+  background-color: var(--color-kumkum-red);
+  color: var(--color-pure-gold);
+  border: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.table-temple tbody tr {
+  background-color: var(--color-surface);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.table-temple tbody tr:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.table-temple td {
+  border: none;
+  border-bottom: 2px solid var(--color-kumkum-red);
+}
+
+/* 2. Paddy Fields (Green Layers) */
+.table-paddy {
+  border: 2px solid var(--color-neem-leaf);
+  border-radius: var(--border-radius-md);
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+.table-paddy thead th {
+  background: linear-gradient(to right, var(--color-mango-leaf), var(--color-neem-leaf));
+  color: white;
+}
+.table-paddy tbody tr:nth-child(odd) {
+  background-color: rgba(46, 125, 50, 0.05); /* Light green tint */
+}
+.table-paddy tbody tr:nth-child(even) {
+  background-color: rgba(46, 125, 50, 0.15); /* Slightly darker green tint */
+}
+.table-paddy td {
+  border-right: 1px solid rgba(46, 125, 50, 0.2);
+  color: var(--color-neem-leaf);
+  font-weight: 500;
+}
+.table-paddy td:last-child {
+  border-right: none;
+}
+
+/* 3. Coconut Farm (Coastal Textures) */
+.table-coconut {
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  border: 4px solid var(--color-shila-charcoal);
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.table-coconut thead th {
+  background-color: var(--color-shila-charcoal);
+  color: var(--color-chaitanya-white);
+}
+.table-coconut tbody td {
+  background-color: var(--color-surface);
+  border-bottom: 1px dashed var(--color-border);
+  color: var(--color-text);
+  transition: background-color 0.3s;
+}
+.table-coconut tr:hover td {
+  background-color: var(--color-surface-hover);
+}
+
+/* 4. Marigold Festival (Vibrant Orange) */
+.table-marigold {
+  border: none;
+}
+.table-marigold thead th {
+  background-color: var(--color-flame-forest); /* Vibrant orange */
+  color: white;
+  border-radius: 12px 12px 0 0;
+}
+.table-marigold tbody td {
+  border-bottom: 2px solid rgba(255, 87, 34, 0.2);
+  background: var(--color-surface);
+}
+.table-marigold tr:last-child td {
+  border-bottom: none;
+  border-radius: 0 0 12px 12px;
+}
+
+/* 5. Indigo Block Print (Ajrakh Style) */
+.table-indigo {
+  background-color: var(--color-indigo-blue);
+  color: white;
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+  box-shadow: 0 8px 20px rgba(26, 35, 126, 0.2);
+}
+.table-indigo thead th {
+  border-bottom: 3px double white;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.table-indigo tbody td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background-color 0.3s;
+}
+.table-indigo tbody tr:hover td {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 6. Himalayan Slate (Monochrome Grey) */
+.table-himalaya {
+  border: 1px solid var(--color-shila-charcoal);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 4px;
+}
+.table-himalaya thead th {
+  background-color: var(--color-shila-charcoal);
+  color: white;
+}
+.table-himalaya tbody td {
+  background-color: var(--color-surface-hover);
+  border: 1px solid rgba(0,0,0,0.1);
+  color: var(--color-text);
+  font-family: monospace;
+}
+
+/* 7. Mango Orchard (Summer Yellows) */
+.table-mango {
+  background-color: #fff9c4;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.table-mango thead th {
+  background-color: var(--color-turmeric-yellow);
+  color: var(--color-text);
+  font-weight: 800;
+}
+.table-mango tbody td {
+  border-bottom: 1px solid #fdd835;
+  color: #5d4037;
+}
+
+/* 8. Banarasi Silk (Royal) */
+.table-banarasi {
+  border: 2px solid var(--color-pure-gold);
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.table-banarasi thead th {
+  background-color: var(--color-jamuni-purple);
+  color: var(--color-pure-gold);
+  font-family: 'Palatino', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+}
+.table-banarasi tbody tr:nth-child(even) td {
+  background-color: rgba(74, 20, 140, 0.05); /* Faint jamuni */
+}
+.table-banarasi tbody td {
+  border-right: 1px solid rgba(212, 175, 55, 0.5); /* Faint gold */
+  background-color: var(--color-surface);
+}
+.table-banarasi td:last-child {
+  border-right: none;
+}
+
+/* 9. Thar Desert Sand (Minimalist Tan) */
+.table-thar {
+  border-top: 4px solid var(--color-sandstone);
+}
+.table-thar thead th {
+  background-color: var(--color-surface);
+  color: var(--color-terracotta);
+  border-bottom: 1px solid var(--color-sandstone);
+  text-transform: uppercase;
+}
+.table-thar tbody td {
+  background-color: rgba(224, 192, 151, 0.1); /* Extremely faint sand */
+  border-bottom: 1px solid rgba(224, 192, 151, 0.3);
+}
+
+/* 10. Backwaters (Teal Flow) */
+.table-backwaters {
+  border-radius: 20px;
+  overflow: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+  box-shadow: 0 4px 15px rgba(0, 128, 128, 0.1);
+}
+.table-backwaters thead th {
+  background-color: #008080; /* Teal */
+  color: white;
+  text-align: center;
+}
+.table-backwaters tbody td {
+  background-color: rgba(0, 128, 128, 0.05);
+  border-bottom: 1px solid rgba(0, 128, 128, 0.2);
+  text-align: center;
+}
+
+/* =========================================
+   3 NEW AESTHETIC HERITAGE TABLES
+   ========================================= */
+
+/* 11. Mysore Palace Inlay (Rosewood & Ivory) */
+.table-mysore {
+  background-color: var(--color-chaitanya-white);
+  border: 1px solid rgba(0,0,0,0.05);
+  box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 5px var(--color-kumkum-red), inset 0 0 0 8px #fff, inset 0 0 0 9px var(--color-neem-leaf), 0 10px 30px rgba(0,0,0,0.08); /* Multiple border inlay */
+  padding: 10px; /* Requires padding for inset borders */
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: 'Palatino', serif;
+}
+.table-mysore thead th {
+  color: var(--color-shila-charcoal);
+  text-align: center;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  padding: 20px 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.table-mysore tbody td {
+  text-align: center;
+  color: #666;
+  padding: 15px;
+  border-bottom: 1px dashed rgba(0,0,0,0.1);
+  transition: all 0.3s;
+}
+.table-mysore tbody tr:hover td {
+  color: var(--color-kumkum-red);
+  transform: scale(1.02);
+}
+
+/* 12. Rann of Kutch (Glassmorphism Salt Desert) */
+.table-kutch {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--border-radius-xl);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07); /* Subtle prism shadow */
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+.table-kutch thead th {
+  background: rgba(255, 255, 255, 0.6);
+  color: #111;
+  font-weight: 300;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(255, 255, 255, 1);
+}
+.table-kutch tbody td {
+  color: #333;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+}
+.table-kutch tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* 13. Kathakali Mask (High Contrast) */
+.table-kathakali {
+  background-color: #0b0c10; /* Jet black */
+  color: #c5c6c7;
+  border: 4px solid var(--color-kumkum-red);
+  border-radius: 8px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(183, 28, 28, 0.4); /* Red glow */
+}
+.table-kathakali thead th {
+  background-color: var(--color-neem-leaf); /* Vivid emerald */
+  color: #0b0c10; /* Black text */
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: 2px;
+  padding: 18px;
+}
+.table-kathakali tbody td {
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding: 15px;
+  transition: all 0.3s;
+}
+.table-kathakali tbody tr:hover td {
+  background-color: rgba(183, 28, 28, 0.2); /* Red tint on hover */
+  color: white;
+  border-left: 4px solid var(--color-kumkum-red);
+}
+
+/* =========================================
+   SPECIALIZED SĀRAṆĪ (CHRONICLE & SCRIBE)
+   ========================================= */
+
+/* 14. Chronicle List (Historical Logs) */
+.chronicle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-left: 4px solid var(--color-terracotta);
+  margin-left: 20px;
+}
+
+.chronicle-item {
+  position: relative;
+  padding: var(--spacing-6) var(--spacing-8);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  transition: all 0.3s;
+}
+
+.chronicle-item::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  background: var(--color-surface);
+  border: 4px solid var(--color-terracotta);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.chronicle-item:hover {
+  background: var(--color-surface-hover);
+  padding-left: var(--spacing-10);
+}
+
+.chronicle-item .year {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  color: var(--color-terracotta);
+  font-size: 1.2rem;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.chronicle-item .event {
+  font-weight: 600;
+  color: var(--color-shila-charcoal);
+}
+
+/* 15. Manuscript Grid (Ancient Scribe Notes) */
+.manuscript-grid {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fdf5e6;
+  border: 1px solid #d4c4a8;
+  font-family: 'Palatino', serif;
+}
+
+.manuscript-grid th, .manuscript-grid td {
+  border: 1px solid rgba(139, 69, 19, 0.1);
+  padding: var(--spacing-4);
+  color: #5d4037;
+}
+
+.manuscript-grid thead th {
+  background: #eadcb9;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 800;
+  border-bottom: 2px solid #5d4037;
+}
+
+.manuscript-grid tbody tr:nth-child(even) {
+  background: rgba(0,0,0,0.02);
+}
+
+.manuscript-grid td {
+  line-height: 1.4;
+  position: relative;
+}
+
+.manuscript-grid td::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: rgba(139, 69, 19, 0.05);
+  pointer-events: none;
+}
+
+.manuscript-notes {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: #8b4513;
+  margin-top: 4px;
+  display: block;
+}
+

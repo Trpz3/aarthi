@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gov Showcase - Pradhān-Darśan | Aarthi UI</title>
+    <link rel="stylesheet" href="/src/theme/index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; background: var(--color-background); }
+        #app { min-height: 100vh; }
+    </style>
+</head>
+<body>
+    <div id="aarthi-modal-overlay" class="aarthi-modal-overlay" onclick="if(event.target === this) closeModal()">
+        <div id="aarthi-modal-container" class="aarthi-modal-container"></div>
+    </div>
+
+    <div id="app"></div>
+
+    <script type="module">
+        import { renderGovShowcase } from '../src/pages/gov_showcase.js';
+        
+        const app = document.getElementById('app');
+        app.appendChild(renderGovShowcase());
+
+        // Global closeModal for standalone
+        window.closeModal = () => {
+            document.getElementById('aarthi-modal-overlay').classList.remove('active');
+            document.body.style.overflow = '';
+        };
+    </script>
+</body>
+</html>

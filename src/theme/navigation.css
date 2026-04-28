@@ -1,0 +1,298 @@
+/* =========================================
+   PANCHANGA NAVIGATION SUITE
+   ========================================= */
+
+/* --- 1. NAVBAR: The Temple Toran --- */
+.navbar-panchanga {
+  background-color: var(--color-kumkum-red);
+  border-bottom: 5px solid var(--color-pure-gold);
+  padding: 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-panchanga .navbar-brand {
+  color: var(--color-pure-gold);
+  font-weight: 800;
+  letter-spacing: 2px;
+  padding: 15px 25px;
+  border-right: 1px solid rgba(255, 215, 0, 0.2);
+  text-decoration: none;
+  font-family: var(--font-heading);
+}
+
+.navbar-panchanga .nav-links {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-panchanga .nav-link {
+  color: var(--color-chaitanya-white) !important;
+  padding: 20px 25px;
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s;
+}
+
+.navbar-panchanga .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-bottom-color: var(--color-pure-gold);
+}
+
+/* --- 2. SIDEBAR: The Sacred Scroll Drawer --- */
+.sidebar-heritage {
+  background-color: var(--color-surface);
+  border-right: 12px solid var(--color-shila-charcoal);
+  background-image: radial-gradient(var(--color-border) 1px, transparent 1px);
+  background-size: 20px 20px;
+  box-shadow: 4px 0 15px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  width: 280px;
+  height: 100%;
+}
+
+.sidebar-heritage .nav-link {
+  color: var(--color-shila-charcoal);
+  font-weight: 700;
+  border-bottom: 1px solid var(--color-border);
+  padding: 15px 20px;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.sidebar-heritage .nav-link:hover {
+  background-color: var(--color-surface-hover);
+  padding-left: 30px;
+}
+
+/* --- 3. BREADCRUMBS: Vamshavali (Lineage) --- */
+.breadcrumb-heritage {
+  background: var(--color-surface);
+  padding: 10px 20px;
+  border: 1px solid var(--color-pure-gold);
+  display: inline-flex;
+  list-style: none;
+  margin: 0;
+  box-shadow: 3px 3px 0 rgba(212, 175, 55, 0.15);
+}
+
+.breadcrumb-heritage li {
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  color: var(--color-kumkum-red);
+}
+
+.breadcrumb-heritage li:not(:last-child)::after {
+  content: "➔";
+  margin: 0 12px;
+  font-size: 0.8rem;
+}
+
+.breadcrumb-heritage li a {
+  color: var(--color-kumkum-red);
+  text-decoration: none;
+}
+
+.breadcrumb-heritage li.active {
+  color: var(--color-shila-charcoal);
+  opacity: 0.6;
+}
+
+/* --- 4. TABS: Pothi (Manuscript Stack) --- */
+.tabs-pothi {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 8px;
+}
+
+.tabs-pothi .tab-link {
+  background-color: var(--color-surface-hover);
+  color: var(--color-shila-charcoal);
+  border: 2px solid var(--color-shila-charcoal);
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  padding: 12px 25px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tabs-pothi .tab-link.active {
+  background-color: var(--color-surface);
+  color: var(--color-kumkum-red);
+  border-color: var(--color-kumkum-red);
+  transform: translateY(-2px);
+  padding-top: 15px;
+}
+
+.pothi-content {
+  background: var(--color-surface);
+  border: 2px solid var(--color-kumkum-red);
+  padding: var(--spacing-6);
+  box-shadow: 8px 8px 0 rgba(183, 28, 28, 0.05);
+}
+
+/* --- 5. PAGINATION: Tithi Counters --- */
+.pagination-tithi {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  gap: 10px;
+  justify-content: center;
+}
+
+.tithi-item {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--color-terracotta);
+  background: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-terracotta);
+  font-weight: 800;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.tithi-item:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 10px rgba(184, 115, 51, 0.2);
+}
+
+.tithi-item.active {
+  background-color: var(--color-terracotta);
+  color: white;
+  border-color: var(--color-shila-charcoal);
+  box-shadow: 0 0 15px rgba(184, 115, 51, 0.4);
+}
+
+/* --- 6. STEPPER: Yātrā (The Journey) --- */
+.stepper-yatra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--spacing-8) 0;
+  position: relative;
+}
+
+.stepper-yatra::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-border);
+  z-index: 0;
+  transform: translateY(-50%);
+}
+
+.yatra-step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-background);
+  padding: 0 10px;
+}
+
+.yatra-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 4px double var(--color-shila-charcoal);
+  background: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: var(--color-shila-charcoal);
+  transition: all 0.4s;
+}
+
+.yatra-step.completed .yatra-icon {
+  background: var(--color-neem-leaf);
+  border-color: var(--color-neem-leaf);
+  color: white;
+}
+
+.yatra-step.active .yatra-icon {
+  background: var(--color-kumkum-red);
+  border-color: var(--color-pure-gold);
+  color: var(--color-pure-gold);
+  transform: scale(1.2);
+  box-shadow: 0 0 15px rgba(183, 28, 28, 0.3);
+}
+
+.yatra-label {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.yatra-step.active .yatra-label {
+  color: var(--color-kumkum-red);
+}
+
+/* --- 7. BREADCRUMBS: Heritage Ornate --- */
+.heritage-breadcrumbs-ornate {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  align-items: center;
+}
+
+.ornate-breadcrumb-item {
+  display: flex;
+  align-items: center;
+}
+
+.ornate-breadcrumb-item a {
+  padding: 6px 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-sandstone);
+  color: var(--color-terracotta);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.ornate-breadcrumb-item a:hover {
+  background: var(--color-sandstone);
+  color: var(--color-surface);
+}
+
+.ornate-breadcrumb-item:not(:last-child)::after {
+  content: '◈'; /* Ornamental diamond */
+  margin: 0 10px;
+  color: var(--color-pure-gold);
+  font-size: 1rem;
+}
+
+.ornate-breadcrumb-item.active span {
+  padding: 6px 12px;
+  background: var(--color-terracotta);
+  color: white;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: 1px solid var(--color-terracotta);
+}
+

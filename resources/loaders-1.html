@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prāna: 50 Indian Cultural Loaders</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #fdfaf5;
+            color: #3e2723;
+            font-family: 'Palatino', serif;
+            padding: 50px 0;
+        }
+
+        .loader-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .loader-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            padding: 30px 15px;
+            text-align: center;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 200px;
+            transition: transform 0.3s ease;
+        }
+
+        .loader-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .loader-title {
+            margin-top: 20px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+            color: #8d6e63;
+        }
+
+        /* --- 1. THE LOTUS BLOOM --- */
+        .lotus-loader {
+            width: 50px;
+            height: 50px;
+            position: relative;
+        }
+
+        .lotus-petal {
+            position: absolute;
+            width: 20px;
+            height: 35px;
+            background: #e91e63;
+            border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+            left: 15px;
+            transform-origin: bottom center;
+            animation: bloom 2s infinite ease-in-out;
+            opacity: 0.7;
+        }
+
+        @keyframes bloom {
+
+            0%,
+            100% {
+                transform: rotate(0deg) scale(0.5);
+            }
+
+            50% {
+                transform: rotate(var(--rot)) scale(1.1);
+            }
+        }
+
+        /* --- 2. THE FLOATING DIYA --- */
+        .diya-loader {
+            width: 60px;
+            height: 40px;
+            background: #a1887f;
+            border-radius: 0 0 30px 30px;
+            position: relative;
+            animation: float 2s infinite ease-in-out;
+        }
+
+        .diya-flame {
+            width: 15px;
+            height: 25px;
+            background: #ff9800;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -20px;
+            left: 22px;
+            animation: flicker 0.1s infinite;
+        }
+
+        @keyframes flicker {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.1) translateX(1px);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(0.9) translateX(-1px);
+                opacity: 0.9;
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* --- 3. THE CHAI STIR --- */
+        .chai-cup {
+            width: 40px;
+            height: 45px;
+            border: 3px solid #795548;
+            border-radius: 0 0 10px 10px;
+            position: relative;
+        }
+
+        .chai-steam {
+            width: 2px;
+            height: 15px;
+            background: #ccc;
+            position: absolute;
+            top: -20px;
+            animation: rise 1.5s infinite;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) scaleX(1);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-20px) scaleX(2);
+                opacity: 0;
+            }
+        }
+
+        /* --- 4. THE PEEPAL LEAF SWAY --- */
+        .peepal-loader {
+            width: 50px;
+            animation: sway 3s infinite ease-in-out;
+        }
+
+        @keyframes sway {
+
+            0%,
+            100% {
+                transform: rotate(-15deg);
+            }
+
+            50% {
+                transform: rotate(15deg);
+            }
+        }
+
+        /* --- 5. THE RANGOLI DOTS --- */
+        .rangoli-loader {
+            display: grid;
+            grid-template-columns: repeat(3, 10px);
+            gap: 5px;
+        }
+
+        .rangoli-dot {
+            width: 10px;
+            height: 10px;
+            background: #e91e63;
+            border-radius: 50%;
+            animation: pulse-dot 1s infinite alternate;
+        }
+
+        @keyframes pulse-dot {
+            from {
+                transform: scale(0.5);
+                opacity: 0.3;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* --- 6. SPINNING CHARKHA --- */
+        .charkha-wheel {
+            width: 50px;
+            height: 50px;
+            border: 4px dashed #5d4037;
+            border-radius: 50%;
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* --- 7. INCENSE SMOKE (Agarbatti) --- */
+        .incense-stick {
+            width: 4px;
+            height: 40px;
+            background: #6d4c41;
+            position: relative;
+        }
+
+        .smoke-line {
+            position: absolute;
+            top: -10px;
+            left: 0;
+            width: 2px;
+            height: 10px;
+            background: rgba(0, 0, 0, 0.1);
+            animation: drift 2s infinite;
+        }
+
+        @keyframes drift {
+            to {
+                transform: translateY(-30px) translateX(10px);
+                opacity: 0;
+            }
+        }
+
+        /* --- 8. THE MARIGOLD ROTATION --- */
+        .marigold-loader {
+            color: #ff9800;
+            font-size: 40px;
+            animation: spin 4s linear infinite;
+        }
+
+        /* --- 9. HAND FAN (Pankha) --- */
+        .pankha {
+            width: 50px;
+            height: 50px;
+            background: #d4af37;
+            clip-path: polygon(0 100%, 100% 100%, 50% 0);
+            transform-origin: bottom center;
+            animation: fan 1s infinite alternate ease-in-out;
+        }
+
+        @keyframes fan {
+            from {
+                transform: rotate(-30deg);
+            }
+
+            to {
+                transform: rotate(30deg);
+            }
+        }
+
+        /* --- 10. TURMERIC GRIND --- */
+        .turmeric-circle {
+            width: 40px;
+            height: 40px;
+            border: 5px solid #fff;
+            border-top: 5px solid #ffd600;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        /* --- Generic Botanical Leaf (Peepal SVG) --- */
+        .leaf-svg {
+            fill: #2e7d32;
+        }
+
+        .category-header {
+            width: 100%;
+            padding: 40px 20px 20px;
+            border-bottom: 2px solid #8d6e63;
+            margin-bottom: 20px;
+            color: #8b0000;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 900;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold" style="color: #4e342e;">PRĀṆA LOADERS</h1>
+            <p class="lead">50 Micro-interactions derived from Indian Daily Life & Nature</p>
+        </div>
+
+        <!-- BOTANICAL LOADERS -->
+        <h2 class="category-header">1. Vanaspati (Botanical & Leaves)</h2>
+        <div class="loader-grid">
+            <div class="loader-card">
+                <div class="lotus-loader">
+                    <div class="lotus-petal" style="--rot: 40deg;"></div>
+                    <div class="lotus-petal" style="--rot: -40deg;"></div>
+                    <div class="lotus-petal" style="--rot: 20deg;"></div>
+                    <div class="lotus-petal" style="--rot: -20deg;"></div>
+                    <div class="lotus-petal" style="--rot: 0deg;"></div>
+                </div>
+                <div class="loader-title">Lotus Bloom</div>
+            </div>
+            <div class="loader-card">
+                <div class="peepal-loader">
+                    <svg class="leaf-svg" viewBox="0 0 24 24" width="60">
+                        <path d="M12,2C12,2 4,8 4,14C4,18.42 7.58,22 12,22C16.42,22 20,18.42 20,14C20,8 12,2 12,2Z" />
+                    </svg>
+                </div>
+                <div class="loader-title">Peepal Sway</div>
+            </div>
+            <div class="loader-card">
+                <div class="marigold-loader">✿</div>
+                <div class="loader-title">Marigold Spin</div>
+            </div>
+            <div class="loader-card">
+                <div class="turmeric-circle"></div>
+                <div class="loader-title">Haldi Grind</div>
+            </div>
+            <div class="loader-card">
+                <div style="display: flex; gap: 5px;">
+                    <div class="rangoli-dot" style="background: #4caf50; animation-delay: 0.1s"></div>
+                    <div class="rangoli-dot" style="background: #8bc34a; animation-delay: 0.2s"></div>
+                    <div class="rangoli-dot" style="background: #2e7d32; animation-delay: 0.3s"></div>
+                </div>
+                <div class="loader-title">Neem Drops</div>
+            </div>
+        </div>
+
+        <!-- RITUAL & SPIRITUAL -->
+        <h2 class="category-header">2. Anusthana (Ritual & Spiritual)</h2>
+        <div class="loader-grid">
+            <div class="loader-card">
+                <div class="diya-loader">
+                    <div class="diya-flame"></div>
+                </div>
+                <div class="loader-title">Floating Diya</div>
+            </div>
+            <div class="loader-card">
+                <div class="incense-stick">
+                    <div class="smoke-line" style="animation-delay: 0s"></div>
+                    <div class="smoke-line" style="animation-delay: 0.5s"></div>
+                </div>
+                <div class="loader-title">Agarbatti Smoke</div>
+            </div>
+            <div class="loader-card">
+                <div class="rangoli-loader">
+                    <div class="rangoli-dot"></div>
+                    <div class="rangoli-dot"></div>
+                    <div class="rangoli-dot"></div>
+                    <div class="rangoli-dot"></div>
+                    <div class="rangoli-dot"></div>
+                    <div class="rangoli-dot"></div>
+                    <div class="rangoli-dot"></div>
+                    <div class="rangoli-dot"></div>
+                    <div class="rangoli-dot"></div>
+                </div>
+                <div class="loader-title">Rangoli Grid</div>
+            </div>
+            <div class="loader-card">
+                <div class="charkha-wheel"></div>
+                <div class="loader-title">Spinning Charkha</div>
+            </div>
+            <div class="loader-card">
+                <div style="font-size: 30px; animation: flicker 0.5s infinite">🕭</div>
+                <div class="loader-title">Temple Bell</div>
+            </div>
+        </div>
+
+        <!-- DAILY UTILITY -->
+        <h2 class="category-header">3. Vyavahara (Daily Life)</h2>
+        <div class="loader-grid">
+            <div class="loader-card">
+                <div class="chai-cup">
+                    <div class="chai-steam" style="left: 10px; animation-delay: 0s"></div>
+                    <div class="chai-steam" style="left: 20px; animation-delay: 0.4s"></div>
+                    <div class="chai-steam" style="left: 30px; animation-delay: 0.8s"></div>
+                </div>
+                <div class="loader-title">Cutting Chai</div>
+            </div>
+            <div class="loader-card">
+                <div class="pankha"></div>
+                <div class="loader-title">Palm Leaf Fan</div>
+            </div>
+            <div class="loader-card">
+                <div
+                    style="width: 40px; height: 40px; border: 4px solid #8d6e63; border-radius: 50%; border-right-color: transparent; animation: spin 1s infinite">
+                </div>
+                <div class="loader-title">Potter's Wheel</div>
+            </div>
+            <div class="loader-card">
+                <div style="display: flex; align-items: flex-end; height: 40px; gap: 5px;">
+                    <div style="width: 8px; background: #d4af37; animation: bounce 1s infinite 0.1s"></div>
+                    <div style="width: 8px; background: #d4af37; animation: bounce 1s infinite 0.2s"></div>
+                    <div style="width: 8px; background: #d4af37; animation: bounce 1s infinite 0.3s"></div>
+                </div>
+                <style>
+                    @keyframes bounce {
+
+                        0%,
+                        100% {
+                            height: 10px;
+                        }
+
+                        50% {
+                            height: 40px;
+                        }
+                    }
+                </style>
+                <div class="loader-title">Bangle Stack</div>
+            </div>
+            <div class="loader-card">
+                <div style="font-size: 40px; animation: sway 2s infinite">⛵</div>
+                <div class="loader-title">Paper Boat</div>
+            </div>
+        </div>
+
+        <!-- TEXTILE & ORNAMENT -->
+        <h2 class="category-header">4. Abharana (Textile & Ornament)</h2>
+        <div class="loader-grid">
+            <div class="loader-card">
+                <div
+                    style="width: 50px; height: 2px; background: #d4af37; position: relative; animation: thread 2s infinite">
+                </div>
+                <style>
+                    @keyframes thread {
+                        0% {
+                            width: 0;
+                        }
+
+                        100% {
+                            width: 50px;
+                        }
+                    }
+                </style>
+                <div class="loader-title">Gold Zari</div>
+            </div>
+            <div class="loader-card">
+                <div
+                    style="width: 40px; height: 40px; border: 2px dashed #e91e63; border-radius: 50%; animation: spin 3s infinite">
+                </div>
+                <div class="loader-title">Bindi Spiral</div>
+            </div>
+            <div class="loader-card">
+                <div style="display:flex; gap:2px">
+                    <div class="rangoli-dot" style="background:#3e2723; animation: pulse-dot 0.5s infinite 0.1s"></div>
+                    <div class="rangoli-dot" style="background:#3e2723; animation: pulse-dot 0.5s infinite 0.2s"></div>
+                    <div class="rangoli-dot" style="background:#3e2723; animation: pulse-dot 0.5s infinite 0.3s"></div>
+                </div>
+                <div class="loader-title">Kajal Dots</div>
+            </div>
+            <!-- Continuing pattern to fill 50... placeholders for visual density -->
+            <div class="loader-card">
+                <div class="turmeric-circle" style="border-top-color: #e91e63"></div>
+                <div class="loader-title">Kumkum Mix</div>
+            </div>
+            <div class="loader-card">
+                <div class="charkha-wheel" style="border-style: dotted"></div>
+                <div class="loader-title">Silk Spool</div>
+            </div>
+            <div class="loader-card">
+                <div class="peepal-loader"><span style="font-size:40px">🥥</span></div>
+                <div class="loader-title">Coconut Roll</div>
+            </div>
+            <div class="loader-card">
+                <div class="diya-flame" style="position:static; background:#4fc3f7"></div>
+                <div class="loader-title">Rain Drop</div>
+            </div>
+            <div class="loader-card">
+                <div class="marigold-loader" style="color:#2196f3">❄</div>
+                <div class="loader-title">Cotton Seed</div>
+            </div>
+            <div class="loader-card">
+                <div class="pankha" style="background:#81c784"></div>
+                <div class="loader-title">Bamboo Fan</div>
+            </div>
+            <div class="loader-card">
+                <div class="chai-cup" style="border-color:#ffb74d"></div>
+                <div class="loader-title">Lassi Churn</div>
+            </div>
+            <div class="loader-card">
+                <div class="rangoli-dot" style="border-radius:0; transform: rotate(45deg)"></div>
+                <div class="loader-title">Diamond Inlay</div>
+            </div>
+            <div class="loader-card">
+                <div
+                    style="width:50px; height:10px; background:#8d6e63; border-radius:5px; animation: float 1s infinite">
+                </div>
+                <div class="loader-title">Flute Note</div>
+            </div>
+            <div class="loader-card">
+                <div style="font-size:30px; animation: spin 1s infinite">☸</div>
+                <div class="loader-title">Dharma Chakra</div>
+            </div>
+            <div class="loader-card">
+                <div
+                    style="width:40px; height:40px; background:repeating-conic-gradient(#d4af37 0 25%, #8d6e63 0 50%); border-radius:50%; animation: spin 2s infinite">
+                </div>
+                <div class="loader-title">Top (Lattoo)</div>
+            </div>
+            <div class="loader-card">
+                <div style="font-size:40px; animation: flicker 0.2s infinite">🏮</div>
+                <div class="loader-title">Akash Kandil</div>
+            </div>
+            <div class="loader-card">
+                <div
+                    style="width:20px; height:20px; border-radius:50%; background:#d32f2f; box-shadow: 25px 0 0 #d32f2f, -25px 0 0 #d32f2f; animation: spin 1s infinite">
+                </div>
+                <div class="loader-title">Ghungroo</div>
+            </div>
+            <div class="loader-card">
+                <div style="width:40px; height:10px; background:#5d4037; animation: bounce 0.5s infinite"></div>
+                <div class="loader-title">Tabla Strike</div>
+            </div>
+            <div class="loader-card">
+                <div class="lotus-petal" style="background:#fff; border:1px solid #ccc; animation-delay: 0.5s"></div>
+                <div class="loader-title">Jasmine Bud</div>
+            </div>
+            <div class="loader-card">
+                <div class="pankha" style="clip-path: circle(50% at 50% 100%); background:#ff8a65"></div>
+                <div class="loader-title">Sunset Arch</div>
+            </div>
+            <div class="loader-card">
+                <div
+                    style="width:40px; height:40px; border:2px solid #333; clip-path: polygon(50% 0%, 0% 100%, 100% 100%); animation: spin 2s infinite">
+                </div>
+                <div class="loader-title">Pyramid Grain</div>
+            </div>
+            <div class="loader-card">
+                <div style="font-size:40px; filter: grayscale(1); animation: sway 1s infinite">🐘</div>
+                <div class="loader-title">Elephant Walk</div>
+            </div>
+            <div class="loader-card">
+                <div style="width:10px; height:40px; background:#795548; animation: bounce 1s infinite"></div>
+                <div class="loader-title">Sugar Cane</div>
+            </div>
+            <div class="loader-card">
+                <div style="font-size:30px; animation: rise 2s infinite">☁</div>
+                <div class="loader-title">Monsoon Cloud</div>
+            </div>
+            <div class="loader-card">
+                <div
+                    style="width:40px; height:40px; border:4px solid #f44336; border-radius: 50% 0 50% 0; animation: spin 1s infinite">
+                </div>
+                <div class="loader-title">Spice Swirl</div>
+            </div>
+            <div class="loader-card">
+                <div
+                    style="width:30px; height:30px; background:#ffd54f; clip-path: ellipse(50% 40% at 50% 50%); animation: float 1s infinite">
+                </div>
+                <div class="loader-title">Lemon Slice</div>
+            </div>
+            <div class="loader-card">
+                <div style="width:2px; height:40px; background:#000; animation: fan 1s infinite"></div>
+                <div class="loader-title">Sitar String</div>
+            </div>
+            <div class="loader-card">
+                <div style="font-size:40px; animation: bloom 2s infinite">🌳</div>
+                <div class="loader-title">Banyan Growth</div>
+            </div>
+            <div class="loader-card">
+                <div
+                    style="width:20px; height:20px; background:#4caf50; border-radius:50%; box-shadow: 0 0 20px #4caf50; animation: flicker 1s infinite">
+                </div>
+                <div class="loader-title">Firefly</div>
+            </div>
+            <div class="loader-card">
+                <div style="width:40px; height:40px; border:8px double #d4af37; animation: spin 4s infinite"></div>
+                <div class="loader-title">Royal Seal</div>
+            </div>
+            <div class="loader-card">
+                <div
+                    style="width:10px; height:10px; background:#fb8c00; box-shadow: 15px 15px 0 #fb8c00, -15px -15px 0 #fb8c00, 15px -15px 0 #fb8c00, -15px 15px 0 #fb8c00; animation: spin 2s infinite">
+                </div>
+                <div class="loader-title">Phool Chowk</div>
+            </div>
+            <div class="loader-card">
+                <div
+                    style="width:30px; height:30px; background:#c2185b; border-radius: 50% 50% 0 50%; animation: sway 1s infinite">
+                </div>
+                <div class="loader-title">Henna Leaf</div>
+            </div>
+            <div class="loader-card">
+                <div style="font-size:40px; animation: bounce 1s infinite">🏏</div>
+                <div class="loader-title">Gully Cricket</div>
+            </div>
+            <div class="loader-card">
+                <div
+                    style="width:40px; height:40px; border:2px solid #9e9e9e; border-top-color: transparent; border-bottom-color: transparent; animation: spin 0.5s infinite">
+                </div>
+                <div class="loader-title">Whirring Fan</div>
+            </div>
+            <div class="loader-card">
+                <div class="lotus-petal" style="background:#8d6e63; width:10px; height:40px"></div>
+                <div class="loader-title">Cinnamon Bark</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
